@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { ThemeProvider } from './context/ThemeContext';
+import { FloatingBubbles } from './components/FloatingBubbles';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { RecruiterHighlights } from './components/RecruiterHighlights';
@@ -17,50 +19,57 @@ export default function App() {
 
   return (
     <ThemeProvider>
-      <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-200 selection:bg-emerald-600 selection:text-white">
-        {/* Skip to Main Content Link for Accessibility */}
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-emerald-600 focus:text-white focus:rounded-lg focus:font-semibold focus:shadow-lg focus:outline-none"
-        >
-          Skip to main content
-        </a>
+      <MotionConfig reducedMotion="user">
+        <div className="relative min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-200 selection:bg-emerald-600 selection:text-white">
+          {/* Fixed Floating Green Bubbles Background */}
+          <FloatingBubbles />
 
-        {/* Navigation Bar */}
-        <Navbar onOpenAtsResume={() => setAtsResumeOpen(true)} />
+          {/* Skip to Main Content Link for Accessibility */}
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-emerald-600 focus:text-white focus:rounded-lg focus:font-semibold focus:shadow-lg focus:outline-none"
+          >
+            Skip to main content
+          </a>
 
-        {/* Main Content Area */}
-        <main id="main-content">
-          <Hero />
+          {/* Navigation Bar */}
+          <Navbar onOpenAtsResume={() => setAtsResumeOpen(true)} />
 
-          <SkillsSection />
+          {/* Main Content Area */}
+          <main id="main-content" className="relative z-10">
+            <Hero />
 
-          <ProjectsSection />
+            <SkillsSection />
 
-          <ExperienceSection />
+            <ProjectsSection />
 
-          <RecruiterHighlights />
+            <ExperienceSection />
 
-          <ContactSection />
-        </main>
+            <RecruiterHighlights />
 
-        {/* Footer */}
-        <Footer
-          onOpenAtsResume={() => setAtsResumeOpen(true)}
-          onOpenA11yReport={() => setA11yReportOpen(true)}
-        />
+            <ContactSection />
+          </main>
 
-        {/* Modals & Overlays */}
-        <AtsResumeModal
-          isOpen={atsResumeOpen}
-          onClose={() => setAtsResumeOpen(false)}
-        />
+          {/* Footer */}
+          <div className="relative z-10">
+            <Footer
+              onOpenAtsResume={() => setAtsResumeOpen(true)}
+              onOpenA11yReport={() => setA11yReportOpen(true)}
+            />
+          </div>
 
-        <AccessibilityReportModal
-          isOpen={a11yReportOpen}
-          onClose={() => setA11yReportOpen(false)}
-        />
-      </div>
+          {/* Modals & Overlays */}
+          <AtsResumeModal
+            isOpen={atsResumeOpen}
+            onClose={() => setAtsResumeOpen(false)}
+          />
+
+          <AccessibilityReportModal
+            isOpen={a11yReportOpen}
+            onClose={() => setA11yReportOpen(false)}
+          />
+        </div>
+      </MotionConfig>
     </ThemeProvider>
   );
 }

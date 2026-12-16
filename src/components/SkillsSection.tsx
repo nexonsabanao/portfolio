@@ -196,10 +196,10 @@ export const SkillsSection: React.FC = () => {
                 onClick={() => setSelectedSkillName(skill.name)}
                 aria-pressed={isActive}
                 title={skill.name}
-                className={`flex flex-col items-center justify-center gap-1.5 px-2 py-3 rounded-xl border transition-all duration-200 cursor-pointer ${
+                className={`flex flex-col items-center justify-center gap-1.5 px-2 py-3 rounded-xl border transition-all duration-200 cursor-pointer backdrop-blur-sm ${
                   isActive
-                    ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500/60 text-emerald-700 dark:text-emerald-300 -translate-y-0.5 shadow-xs'
-                    : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-emerald-500/40 hover:-translate-y-0.5'
+                    ? 'bg-emerald-50/90 dark:bg-emerald-950/60 border-emerald-500/60 text-emerald-700 dark:text-emerald-300 -translate-y-0.5 shadow-sm shadow-emerald-500/10'
+                    : 'bg-white/85 dark:bg-slate-900/80 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-emerald-500/40 hover:-translate-y-0.5'
                 }`}
               >
                 {meta.icon}
@@ -213,7 +213,7 @@ export const SkillsSection: React.FC = () => {
         {selectedSkill && (
           <div
             key={selectedSkill.name}
-            className="animate-fade-up p-4 sm:p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2 shadow-xs"
+            className="animate-fade-up p-4 sm:p-5 rounded-xl bg-white/85 dark:bg-slate-900/80 backdrop-blur-sm border border-slate-200 dark:border-slate-800 space-y-2 shadow-xs"
             aria-live="polite"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
