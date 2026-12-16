@@ -340,16 +340,16 @@ export const AtsResumeModal: React.FC<AtsResumeModalProps> = ({ isOpen, onClose 
               </h2>
               <ul className="skills-list space-y-1 text-xs text-slate-800">
                 <li>
-                  <strong>Languages & Web:</strong> TypeScript, JavaScript, React, Tailwind CSS, Python, C++, Java, HTML5, CSS3, REST APIs, Vite
+                  <strong>Languages & Web:</strong> TypeScript, JavaScript, React, Tailwind CSS, Python, C++, REST APIs, Vite
                 </li>
                 <li>
                   <strong>Mobile & Cloud:</strong> Flutter, Dart, Kotlin, Android Studio (XML Layouts), Firebase Firestore & Realtime DB
                 </li>
                 <li>
-                  <strong>Hardware & IoT:</strong> ESP32, Arduino (LilyGO TTGO T-SIM), STM32, Embedded C++, GSM Telemetry
+                  <strong>Hardware & IoT:</strong> ESP32, Arduino (LilyGO TTGO T-SIM), Embedded C++, GSM Telemetry
                 </li>
                 <li>
-                  <strong>Tools & Operations:</strong> Git, GitHub, Microsoft Excel (Data Management, Structuring & Reporting), Word, Canva
+                  <strong>Tools & Operations:</strong> Document Control, Git, GitHub, Microsoft Excel (Data Management, Structuring & Reporting), Word & PowerPoint
                 </li>
               </ul>
             </div>
@@ -363,11 +363,11 @@ export const AtsResumeModal: React.FC<AtsResumeModalProps> = ({ isOpen, onClose 
               {workExperience.map((job) => (
                 <div key={job.id} className="space-y-0.5 compact-block">
                   <div className="item-row flex justify-between items-baseline font-bold text-slate-900 text-xs">
-                    <span>{job.role} (OJT) – MDRRMO Indang</span>
-                    <span className="shrink-0 whitespace-nowrap date-col text-slate-600 font-normal text-xs">{job.startDate} – {job.endDate}</span>
+                    <span>{job.role}{job.employmentType === 'On-the-Job Training' ? ' (OJT)' : ''} – {job.company}</span>
+                    <span className="shrink-0 whitespace-nowrap date-col text-slate-600 font-normal text-xs">{job.startDate} – {job.current ? 'Present' : job.endDate}</span>
                   </div>
                   <div className="item-sub text-[11px] text-slate-600 italic">
-                    Municipal Disaster Risk Reduction and Management Office · {job.location}
+                    {job.employmentType} · {job.location}
                   </div>
                   <ul className="list-disc list-outside ml-4 space-y-0.5 text-slate-700 text-xs">
                     {job.responsibilities.slice(0, 2).map((resp, i) => (
@@ -435,4 +435,3 @@ export const AtsResumeModal: React.FC<AtsResumeModalProps> = ({ isOpen, onClose 
     </div>
   );
 };
-
