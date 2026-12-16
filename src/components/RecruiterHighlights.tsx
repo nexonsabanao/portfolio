@@ -37,9 +37,11 @@ export const RecruiterHighlights: React.FC = () => {
             </div>
           </div>
 
-          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed pt-1">
-            I learned by doing. Every subject came with a project, so I built websites, Android apps, and an IoT flood alert system while I studied. I also completed on-the-job training at MDRRMO, where I handled records and reports.
-          </p>
+          <ul className="list-disc list-outside pl-5 space-y-1 text-sm text-slate-600 dark:text-slate-300">
+            {profileData.education.highlights.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
         </div>
       </Reveal>
     </section>
