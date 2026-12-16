@@ -81,7 +81,7 @@ const mockExperience: ExperienceItem[] = [
   {
     id: 'asdc-document-controller',
     role: 'Document Controller',
-    company: 'Asia Structural Developer Corp.',
+    company: 'Asia Structural Developer Corporation',
     location: 'Philippines',
     employmentType: 'Full-Time',
     startDate: 'November 2026',
@@ -134,7 +134,7 @@ test('generateAtsPlainTextResume has summary, experience, skills, and education 
   assert.ok(resume.includes('WORK EXPERIENCE'));
   assert.ok(resume.includes('SKILLS'));
   assert.ok(resume.includes('EDUCATION'));
-  assert.ok(resume.includes('Asia Structural Developer Corp.'));
+  assert.ok(resume.includes('Asia Structural Developer Corporation'));
   assert.ok(resume.includes('(November 2026 - Present)'));
   assert.ok(!resume.includes('PROJECTS'));
   assert.ok(!resume.includes('Workout & Nutrition Planner Android App'));
