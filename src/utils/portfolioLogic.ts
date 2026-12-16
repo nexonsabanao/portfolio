@@ -71,26 +71,25 @@ export function generateAtsPlainTextResume(
     .join('\n\n');
   sections.push(`WORK EXPERIENCE\n${experienceText}`);
 
-  // Education
-  sections.push(
-    `PROJECTS\n${projectsList
-      .map((p) => {
-        const liveOrRepo = p.liveUrl || p.githubUrl || '';
-        const linkStr = liveOrRepo ? ` (${liveOrRepo})` : '';
-        const bullets = p.resumeBulletPoints ?? p.technicalFeatures;
-        const lines = [`• ${p.resumeTitle ?? p.title}${linkStr}`];
-        if (p.resumeTechStack) {
-          lines.push(`  Stack: ${p.resumeTechStack}`);
-        }
-        bullets.forEach((feat) => {
-          lines.push(`  - ${feat}`);
-        });
-        return lines.join('\n');
-      })
-      .join('\n\n')}`
-  );
+  // Projects
+  const projectsText = projectsList
+    .map((p) => {
+      const liveOrRepo = p.liveUrl || p.githubUrl || '';
+      const linkStr = liveOrRepo ? ` (${liveOrRepo})` : '';
+      const bullets = p.resumeBulletPoints ?? p.technicalFeatures;
+      const lines = [`• ${p.resumeTitle ?? p.title}${linkStr}`];
+      if (p.resumeTechStack) {
+        lines.push(`  Stack: ${p.resumeTechStack}`);
+      }
+      bullets.forEach((feat) => {
+        lines.push(`  - ${feat}`);
+      });
+      return lines.join('\n');
+    })
+    .join('\n\n');
+  sections.push(`PROJECTS\n${projectsText}`);
 
-  // Education section
+  // Education
   sections.push(
     `EDUCATION\n` +
       `${profile.education.institution} – ${profile.education.degree} (${profile.education.graduationDate})` +
