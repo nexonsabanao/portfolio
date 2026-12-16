@@ -49,9 +49,6 @@ export const ExperienceSection: React.FC = () => {
 
               {/* Responsibilities list */}
               <div className="space-y-2">
-                <div className="text-xs font-semibold text-slate-900 dark:text-slate-200 uppercase tracking-wider">
-                  What I Do
-                </div>
                 <ul className="space-y-2 text-sm text-slate-700 dark:text-slate-300 list-disc list-inside">
                   {job.responsibilities.map((resp, idx) => (
                     <li key={idx} className="leading-relaxed">

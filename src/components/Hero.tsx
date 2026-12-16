@@ -51,7 +51,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAtsResume }) => {
 
             {/* Short About Me */}
             <p className="animate-fade-up animation-delay-1 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-lg mx-auto md:mx-0">
-              I am a Document Controller at Asia Structural Developer Corp. I build web and Android apps with React, TypeScript, Kotlin, and Python.
+              I am a Document Controller at Asia Structural Developer Corporation. I build web and Android apps with React, TypeScript, Kotlin, and Python.
             </p>
 
             {/* Clean Tag Badges with Visual Icons */}
