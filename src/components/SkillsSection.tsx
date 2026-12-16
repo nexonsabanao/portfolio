@@ -225,14 +225,9 @@ export const SkillsSection: React.FC = () => {
               </span>
             </div>
 
-            <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
-              <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                How I Use It
-              </div>
-              <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                {(skillIcons[selectedSkill.name] ?? fallbackIcon).usage}
-              </p>
-            </div>
+            <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              {(skillIcons[selectedSkill.name] ?? fallbackIcon).usage}
+            </p>
 
             <div className="pt-1 text-xs text-slate-500 dark:text-slate-400 flex flex-wrap gap-x-2 gap-y-1">
               {selectedSkill.tags.map((tag, i) => (
