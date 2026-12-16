@@ -45,13 +45,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAtsResume }) => {
 
             {/* Brief About Me */}
             <p className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed max-w-lg">
-              I specialize in full-stack web applications (React, TypeScript, Tailwind CSS), native Android development (Kotlin & Firebase), and Python scripting with practical IT operations experience from MDRRMO.
+              I specialize in full-stack web applications (React, TypeScript, Tailwind CSS), native Android development (Kotlin & Firebase), and Python scripting. I am currently a Document Controller at Asia Structural Developer Corp., with prior IT operations experience from MDRRMO.
             </p>
 
             {/* Clean Tag Badges with Visual Icons */}
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 pt-1 text-xs">
               
-              {/* Web & React (ServEm) */}
+              {/* Web & React */}
               <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 font-medium border border-slate-200 dark:border-slate-800 shadow-2xs">
                 <svg className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <polygon points="12 2 2 7 12 12 22 7 12 2" />

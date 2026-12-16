@@ -10,27 +10,6 @@ import { ProjectItem, TechnicalSkill, ProfileData, ExperienceItem } from '../typ
 
 const mockProjects: ProjectItem[] = [
   {
-    id: 'servem-platform',
-    title: 'ServEm – Community Services & Skills Marketplace',
-    subtitle: 'Dual-Role On-Demand Platform',
-    summary: 'Full-featured marketplace connecting customers and ServMates',
-    fullDescription: 'Comprehensive 14-screen flow platform',
-    category: 'Web & Full-Stack',
-    categories: ['Android & Mobile'],
-    image: '/test-servem.jpg',
-    tags: ['Flutter', 'React', 'TypeScript', 'Tailwind CSS'],
-    keyHighlights: [{ label: 'Platform', value: 'Flutter Mobile & React Web' }],
-    technicalFeatures: [
-      'Developed a service marketplace connecting clients with local providers for home tasks, repairs, and cleaning',
-      'Implemented dual-role functionality enabling users to book services as a customer or list skills as a provider',
-      'Built Android mobile application using Flutter with responsive layouts and state management',
-      'Built responsive user interface using React, TypeScript, and Tailwind CSS',
-    ],
-    liveUrl: 'https://servem-ph.web.app/',
-    githubUrl: 'https://github.com/nexonsabanao/ServEm',
-    featured: true,
-  },
-  {
     id: 'nutriority-app',
     title: 'Workout & Nutrition Planner Android App',
     subtitle: 'Native Mobile Health & Fitness Tracker',
@@ -92,7 +71,7 @@ const mockProfile: ProfileData = {
     degree: 'BS Information Technology',
     institution: 'Cavite State University',
     graduationDate: 'July 2026',
-    highlights: ['ServEm Web App', 'Nutriority Mobile App'],
+    highlights: ['Nutriority Mobile App', 'Briane Flood Alert System'],
   },
   targetRoles: ['Full-Stack Developer'],
   corePillars: [],
@@ -100,39 +79,38 @@ const mockProfile: ProfileData = {
 
 const mockExperience: ExperienceItem[] = [
   {
-    id: 'mdrrmo',
-    role: 'Office Assistant',
-    company: 'MDRRMO Indang',
-    location: 'Cavite, Philippines',
-    employmentType: 'On-the-Job Training',
-    startDate: 'Feb 2026',
-    endDate: 'May 2026',
-    current: false,
-    summary: 'Administrative and operational support',
-    responsibilities: ['Managed records in Excel', 'Assisted in drills'],
+    id: 'asdc-document-controller',
+    role: 'Document Controller',
+    company: 'Asia Structural Developer Corp.',
+    location: 'Philippines',
+    employmentType: 'Full-Time',
+    startDate: 'November 2026',
+    endDate: 'Present',
+    current: true,
+    summary: 'Document control and records management',
+    responsibilities: ['Managed project documents', 'Tracked revisions'],
     toolsUsed: ['Excel'],
   },
 ];
 
 test('filterProjects returns all projects when category is "all"', () => {
   const result = filterProjects(mockProjects, 'all');
-  assert.equal(result.length, 3);
-});
-
-test('filterProjects filters accurately by "Web & Full-Stack" category including ServEm', () => {
-  const result = filterProjects(mockProjects, 'Web & Full-Stack');
-  assert.equal(result.length, 1);
-  assert.equal(result[0].id, 'servem-platform');
-  assert.equal(result[0].githubUrl, 'https://github.com/nexonsabanao/ServEm');
+  assert.equal(result.length, 2);
 });
 
 test('filterProjects filters accurately by "Android & Mobile"', () => {
   const result = filterProjects(mockProjects, 'Android & Mobile');
-  assert.equal(result.length, 2);
+  assert.equal(result.length, 1);
   assert.deepEqual(
     result.map((project) => project.id),
-    ['servem-platform', 'nutriority-app']
+    ['nutriority-app']
   );
+});
+
+test('filterProjects filters accurately by "IoT & Embedded Systems"', () => {
+  const result = filterProjects(mockProjects, 'IoT & Embedded Systems');
+  assert.equal(result.length, 1);
+  assert.equal(result[0].id, 'weather-flood-alert');
 });
 
 test('filterSkills filters by category correctly', () => {
@@ -143,19 +121,16 @@ test('filterSkills filters by category correctly', () => {
 
 test('getUniqueProjectTags collects unique tags', () => {
   const tags = getUniqueProjectTags(mockProjects);
-  assert.ok(tags.includes('Flutter'));
-  assert.ok(tags.includes('React'));
-  assert.ok(tags.includes('TypeScript'));
   assert.ok(tags.includes('Kotlin'));
+  assert.ok(tags.includes('Firebase Firestore'));
   assert.ok(tags.includes('ESP32'));
-  assert.equal(tags.length, 10);
+  assert.equal(tags.length, 6);
 });
 
-test('generateAtsPlainTextResume includes ServEm live landing page, summary, and experience', () => {
+test('generateAtsPlainTextResume includes project, summary, and experience', () => {
   const resume = generateAtsPlainTextResume(mockProfile, mockExperience, mockProjects);
   assert.ok(resume.includes('NEXON JR. Y. SABAÑAO'));
-  assert.ok(resume.includes('ServEm – Community Services & Skills Marketplace'));
-  assert.ok(resume.includes('https://servem-ph.web.app/'));
-  assert.ok(resume.includes('Flutter'));
-  assert.ok(resume.includes('MDRRMO Indang'));
+  assert.ok(resume.includes('Workout & Nutrition Planner Android App'));
+  assert.ok(resume.includes('Kotlin'));
+  assert.ok(resume.includes('Asia Structural Developer Corp.'));
 });
