@@ -11,7 +11,6 @@ export const ProjectsSection: React.FC = () => {
 
   const categories = [
     { id: 'all', label: 'All Projects' },
-    { id: 'Web & Full-Stack', label: 'Web & Full-Stack' },
     { id: 'Android & Mobile', label: 'Android & Mobile' },
     { id: 'IoT & Embedded Systems', label: 'IoT & Hardware' },
   ];
@@ -55,7 +54,7 @@ export const ProjectsSection: React.FC = () => {
         </div>
 
         {/* Project Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {displayedProjects.map((proj) => (
             <motion.div
               key={proj.id}
