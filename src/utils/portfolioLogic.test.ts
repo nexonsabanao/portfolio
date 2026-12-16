@@ -127,10 +127,15 @@ test('getUniqueProjectTags collects unique tags', () => {
   assert.equal(tags.length, 6);
 });
 
-test('generateAtsPlainTextResume includes project, summary, and experience', () => {
+test('generateAtsPlainTextResume has summary, experience, skills, and education without projects', () => {
   const resume = generateAtsPlainTextResume(mockProfile, mockExperience, mockProjects);
   assert.ok(resume.includes('NEXON JR. Y. SABAÑAO'));
-  assert.ok(resume.includes('Workout & Nutrition Planner Android App'));
-  assert.ok(resume.includes('Kotlin'));
+  assert.ok(resume.includes('SUMMARY'));
+  assert.ok(resume.includes('WORK EXPERIENCE'));
+  assert.ok(resume.includes('SKILLS'));
+  assert.ok(resume.includes('EDUCATION'));
   assert.ok(resume.includes('Asia Structural Developer Corp.'));
+  assert.ok(resume.includes('(November 2026 - Present)'));
+  assert.ok(!resume.includes('PROJECTS'));
+  assert.ok(!resume.includes('Workout & Nutrition Planner Android App'));
 });

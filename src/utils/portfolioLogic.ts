@@ -37,7 +37,7 @@ export function getUniqueProjectTags(projectsList: ProjectItem[]): string[] {
 export function generateAtsPlainTextResume(
   profile: ProfileData,
   experience: ExperienceItem[],
-  projectsList: ProjectItem[]
+  _projectsList?: ProjectItem[]
 ): string {
   const sections: string[] = [];
 
@@ -51,6 +51,17 @@ export function generateAtsPlainTextResume(
   // Summary
   sections.push(`SUMMARY\n${profile.executiveHeadline}`);
 
+  // Work Experience
+  const experienceText = experience
+    .map(
+      (job) =>
+        `${job.role} – ${job.company} (${job.startDate} - ${job.current ? 'Present' : job.endDate})\n` +
+        `${job.employmentType} · ${job.location}\n` +
+        job.responsibilities.map((r) => `• ${r}`).join('\n')
+    )
+    .join('\n\n');
+  sections.push(`WORK EXPERIENCE\n${experienceText}`);
+
   // Skills
   sections.push(
     `SKILLS\n` +
@@ -59,35 +70,6 @@ export function generateAtsPlainTextResume(
       `• Hardware & IoT: ESP32, Arduino (LilyGO TTGO T-SIM), Embedded C++, GSM Telemetry\n` +
       `• Productivity & Tools: Document Control, Git, GitHub, Microsoft Excel (Data Management & Reporting), Word & PowerPoint`
   );
-
-  // Work Experience
-  const experienceText = experience
-    .map(
-      (job) =>
-        `${job.role} – ${job.company} (${job.startDate} - ${job.current ? 'Present' : job.endDate})\n` +
-        `${job.location}\n` +
-        job.responsibilities.map((r) => `• ${r}`).join('\n')
-    )
-    .join('\n\n');
-  sections.push(`WORK EXPERIENCE\n${experienceText}`);
-
-  // Projects
-  const projectsText = projectsList
-    .map((p) => {
-      const liveOrRepo = p.liveUrl || p.githubUrl || '';
-      const linkStr = liveOrRepo ? ` (${liveOrRepo})` : '';
-      const bullets = p.resumeBulletPoints ?? p.technicalFeatures;
-      const lines = [`• ${p.resumeTitle ?? p.title}${linkStr}`];
-      if (p.resumeTechStack) {
-        lines.push(`  Stack: ${p.resumeTechStack}`);
-      }
-      bullets.forEach((feat) => {
-        lines.push(`  - ${feat}`);
-      });
-      return lines.join('\n');
-    })
-    .join('\n\n');
-  sections.push(`PROJECTS\n${projectsText}`);
 
   // Education
   sections.push(

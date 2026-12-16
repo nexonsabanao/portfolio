@@ -6,7 +6,7 @@ interface FooterProps {
   onOpenA11yReport: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onOpenAtsResume }) => {
+export const Footer: React.FC<FooterProps> = ({ onOpenAtsResume, onOpenA11yReport }) => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -56,6 +56,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAtsResume }) => {
             className="hover:text-emerald-600 dark:hover:text-emerald-400 underline underline-offset-4 cursor-pointer"
           >
             ATS Resume
+          </button>
+          <button
+            onClick={onOpenA11yReport}
+            className="hover:text-emerald-600 dark:hover:text-emerald-400 underline underline-offset-4 cursor-pointer"
+          >
+            Accessibility
           </button>
           <button
             onClick={scrollToTop}
