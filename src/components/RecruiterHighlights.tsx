@@ -32,8 +32,11 @@ export const RecruiterHighlights: React.FC = () => {
               </div>
             </div>
 
-            <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
-              {profileData.education.graduationDate} · Cavite, Philippines
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900/60 px-2.5 py-1 rounded-full">
+                {profileData.education.graduationDate}
+              </span>
+              <span className="text-xs text-slate-500 dark:text-slate-400">Cavite, Philippines</span>
             </div>
           </div>
 
@@ -42,6 +45,21 @@ export const RecruiterHighlights: React.FC = () => {
               <li key={item}>{item}</li>
             ))}
           </ul>
+
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            <span className="font-semibold text-slate-700 dark:text-slate-300">Capstone:</span> Nutriority Android app and Barangay flood alert system.
+          </p>
+
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {['React', 'TypeScript', 'Kotlin', 'ESP32', 'Excel'].map((tag) => (
+              <span
+                key={tag}
+                className="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
         </div>
       </Reveal>
     </section>
