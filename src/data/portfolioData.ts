@@ -15,7 +15,7 @@ export const profileData: ProfileData = {
   fullNameFormal: 'Nexon Jr. Y. Sabañao',
   degree: 'Bachelor of Science in Information Technology',
   executiveHeadline:
-    'Detail-oriented Document Controller at Asia Structural Developer Corp. with a Bachelor of Science in Information Technology and hands-on experience in full-stack web applications (React, TypeScript), mobile apps (Kotlin, Flutter), embedded IoT systems (ESP32, C++), and data management in Excel. Organized, adaptable, and focused on accurate documentation and reliable technical work.',
+    'Detail-oriented Document Controller at Asia Structural Developer Corporation with a Bachelor of Science in Information Technology and hands-on experience in full-stack web applications (React, TypeScript), mobile apps (Kotlin, Flutter), embedded IoT systems (ESP32, C++), and data management in Excel. Organized, adaptable, and focused on accurate documentation and reliable technical work.',
   email: 'nexonjrsabanao@gmail.com',
   phone: '+639167306105',
   location: 'Trece Martires, Cavite, Philippines 4109',
@@ -175,7 +175,7 @@ export const accomplishmentMetrics: AccomplishmentMetric[] = [
   {
     id: 'document-control',
     metric: 'Document Control',
-    label: 'Asia Structural Developer Corp',
+    label: 'Asia Structural Developer Corporation',
     context: 'Document Management & Records',
     description:
       'Control project documents, track revisions, and maintain registers and transmittal logs for engineering and construction teams.',
@@ -283,8 +283,8 @@ export const workExperience: ExperienceItem[] = [
   {
     id: 'asdc-document-controller',
     role: 'Document Controller',
-    company: 'Asia Structural Developer Corp.',
-    location: 'Philippines',
+    company: 'Asia Structural Developer Corporation',
+    location: 'General Trias, Cavite',
     employmentType: 'Full-Time',
     startDate: 'November 2026',
     endDate: 'Present',
@@ -358,4 +358,3 @@ export const accessibilityReportData = {
     },
   ],
 };
-  
