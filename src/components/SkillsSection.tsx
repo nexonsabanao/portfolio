@@ -4,7 +4,6 @@ import { Reveal } from './Reveal';
 
 interface SkillIcon {
   short: string;
-  usage: string;
   icon: React.ReactNode;
 }
 
@@ -22,7 +21,6 @@ const iconProps = {
 const skillIcons: Record<string, SkillIcon> = {
   'TypeScript & JavaScript': {
     short: 'TS / JS',
-    usage: 'I use TypeScript to build this portfolio and other web apps. I write typed components and reuse logic so bugs are easier to find.',
     icon: (
       <svg {...iconProps}>
         <polyline points="16 18 22 12 16 6" />
@@ -32,7 +30,6 @@ const skillIcons: Record<string, SkillIcon> = {
   },
   'React': {
     short: 'React',
-    usage: 'I build user interfaces with React components. I use hooks for state and split screens into small reusable parts.',
     icon: (
       <svg {...iconProps}>
         <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
@@ -44,7 +41,6 @@ const skillIcons: Record<string, SkillIcon> = {
   },
   'Tailwind CSS': {
     short: 'Tailwind',
-    usage: 'I style pages with small utility classes. I use it for responsive layouts, light and dark mode, and a clean look.',
     icon: (
       <svg {...iconProps}>
         <path d="M3 8h11a3 3 0 1 0-3-3" />
@@ -55,7 +51,6 @@ const skillIcons: Record<string, SkillIcon> = {
   },
   'Python': {
     short: 'Python',
-    usage: 'I write scripts to clean data and automate repeated tasks. I also use Python for backend logic and API calls.',
     icon: (
       <svg {...iconProps}>
         <polyline points="4 17 10 11 4 5" />
@@ -65,7 +60,6 @@ const skillIcons: Record<string, SkillIcon> = {
   },
   'Kotlin': {
     short: 'Kotlin',
-    usage: 'I build native Android apps in Kotlin. I use ViewModels and coroutines to keep app data and screens in sync.',
     icon: (
       <svg {...iconProps}>
         <rect x="6" y="2" width="12" height="20" rx="2" />
@@ -75,17 +69,15 @@ const skillIcons: Record<string, SkillIcon> = {
   },
   'C++': {
     short: 'C++',
-    usage: 'I write Arduino C++ code for microcontrollers. I use it to read sensors and control GSM alerts on the flood warning device.',
     icon: (
       <svg {...iconProps}>
-        <path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 2 0 0 0 2 2h1" />
+        <path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1" />
         <path d="M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1" />
       </svg>
     ),
   },
   'Flutter & Dart': {
     short: 'Flutter',
-    usage: 'I build cross-platform mobile apps with Flutter. I use Dart widgets to make one app for Android and other devices.',
     icon: (
       <svg {...iconProps}>
         <polygon points="12 2 2 7 12 12 22 7 12 2" />
@@ -96,7 +88,6 @@ const skillIcons: Record<string, SkillIcon> = {
   },
   'Android Studio & XML': {
     short: 'Android',
-    usage: 'I design Android screens with XML layouts in Android Studio. I use it to test the app and build the APK file.',
     icon: (
       <svg {...iconProps}>
         <rect x="4" y="3" width="16" height="18" rx="2" />
@@ -107,7 +98,6 @@ const skillIcons: Record<string, SkillIcon> = {
   },
   'Firebase Firestore & Cloud': {
     short: 'Firebase',
-    usage: 'I store app data in Firestore and sync it in real time. I use Firebase Authentication to manage user accounts.',
     icon: (
       <svg {...iconProps}>
         <path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3 1-5 1-8z" />
@@ -116,7 +106,6 @@ const skillIcons: Record<string, SkillIcon> = {
   },
   'ESP32 & Arduino (LilyGO TTGO T-SIM)': {
     short: 'ESP32',
-    usage: 'I use the ESP32 and LilyGO board for IoT projects. I wire sensors and send flood alerts over GSM cellular networks.',
     icon: (
       <svg {...iconProps}>
         <rect x="7" y="7" width="10" height="10" rx="1" />
@@ -126,7 +115,6 @@ const skillIcons: Record<string, SkillIcon> = {
   },
   'Microsoft Excel (Data Management)': {
     short: 'Excel',
-    usage: 'I use Excel to keep document registers, incident logs, and reports. I use formulas and tables to check records and track updates.',
     icon: (
       <svg {...iconProps}>
         <rect x="3" y="3" width="18" height="18" rx="1" />
@@ -136,7 +124,6 @@ const skillIcons: Record<string, SkillIcon> = {
   },
   'Microsoft Word & PowerPoint': {
     short: 'Word',
-    usage: 'I use Word to write reports, letters, and transmittals. I use PowerPoint to prepare clear reports for meetings.',
     icon: (
       <svg {...iconProps}>
         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -149,7 +136,6 @@ const skillIcons: Record<string, SkillIcon> = {
 
 const fallbackIcon: SkillIcon = {
   short: 'Skill',
-  usage: 'I use this tool for daily work and projects.',
   icon: (
     <svg {...iconProps}>
       <circle cx="12" cy="12" r="9" />
@@ -180,7 +166,7 @@ export const SkillsSection: React.FC = () => {
             </h2>
           </div>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Click an icon to see my level and details.
+            Click an icon to see my level.
           </p>
         </div>
 
@@ -225,22 +211,7 @@ export const SkillsSection: React.FC = () => {
               </span>
             </div>
 
-            {selectedSkill.highlightText && (
-              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                {selectedSkill.highlightText}
-              </p>
-            )}
-
-            <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
-              <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                How I Use It
-              </div>
-              <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                {(skillIcons[selectedSkill.name] ?? fallbackIcon).usage}
-              </p>
-            </div>
-
-            <div className="text-xs text-slate-500 dark:text-slate-400 flex flex-wrap gap-x-2 gap-y-1 pt-1">
+            <div className="text-xs text-slate-500 dark:text-slate-400 flex flex-wrap gap-x-2 gap-y-1">
               {selectedSkill.tags.map((tag, i) => (
                 <span key={tag}>
                   {i > 0 && <span className="mr-2">·</span>}
