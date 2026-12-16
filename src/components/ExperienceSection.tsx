@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'motion/react';
 import { workExperience } from '../data/portfolioData';
 import { Reveal } from './Reveal';
 
@@ -24,11 +23,9 @@ export const ExperienceSection: React.FC = () => {
         {/* Work Experience Items */}
         <div className="space-y-4">
           {workExperience.map((job) => (
-            <motion.div
+            <div
               key={job.id}
-              whileHover={{ y: -3 }}
-              transition={{ duration: 0.2, ease: 'easeOut' }}
-              className="p-5 rounded-xl bg-white/85 dark:bg-slate-900/80 backdrop-blur-sm border border-slate-200 dark:border-slate-800 hover:border-emerald-500/40 space-y-3 shadow-xs hover:shadow-lg hover:shadow-emerald-500/10 transition-all"
+              className="p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3 shadow-xs"
             >
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div>
@@ -75,7 +72,7 @@ export const ExperienceSection: React.FC = () => {
                   </span>
                 ))}
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </Reveal>
