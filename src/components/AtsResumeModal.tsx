@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { profileData, workExperience, projects } from '../data/portfolioData';
+import { profileData, workExperience } from '../data/portfolioData';
 import { generateAtsPlainTextResume } from '../utils/portfolioLogic';
 
 interface AtsResumeModalProps {
@@ -235,7 +235,7 @@ export const AtsResumeModal: React.FC<AtsResumeModalProps> = ({ isOpen, onClose 
   };
 
   const handleCopyRawAtsText = () => {
-    const text = generateAtsPlainTextResume(profileData, workExperience, projects);
+    const text = generateAtsPlainTextResume(profileData, workExperience);
     navigator.clipboard.writeText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
@@ -321,6 +321,30 @@ export const AtsResumeModal: React.FC<AtsResumeModalProps> = ({ isOpen, onClose 
               </p>
             </div>
 
+            {/* Work Experience */}
+            <div className="space-y-1.5 compact-block">
+              <h2 className="section-title text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-0.5">
+                Work Experience
+              </h2>
+
+              {workExperience.map((job) => (
+                <div key={job.id} className="space-y-0.5 compact-block">
+                  <div className="item-row flex justify-between items-baseline font-bold text-slate-900 text-xs">
+                    <span>{job.role}{job.employmentType === 'On-the-Job Training' ? ' (OJT)' : ''} – {job.company}</span>
+                    <span className="shrink-0 whitespace-nowrap date-col text-slate-600 font-normal text-xs">{job.startDate} – {job.current ? 'Present' : job.endDate}</span>
+                  </div>
+                  <div className="item-sub text-[11px] text-slate-600 italic">
+                    {job.employmentType} · {job.location}
+                  </div>
+                  <ul className="list-disc list-outside ml-4 space-y-0.5 text-slate-700 text-xs">
+                    {job.responsibilities.map((resp, i) => (
+                      <li key={i}>{resp}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
             {/* Skills */}
             <div className="space-y-1 compact-block">
               <h2 className="section-title text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-0.5">
@@ -340,67 +364,6 @@ export const AtsResumeModal: React.FC<AtsResumeModalProps> = ({ isOpen, onClose 
                   <strong>Tools & Operations:</strong> Document Control, Git, GitHub, Microsoft Excel (Data Management, Structuring & Reporting), Word & PowerPoint
                 </li>
               </ul>
-            </div>
-
-            {/* Work Experience */}
-            <div className="space-y-1.5 compact-block">
-              <h2 className="section-title text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-0.5">
-                Work Experience
-              </h2>
-
-              {workExperience.map((job) => (
-                <div key={job.id} className="space-y-0.5 compact-block">
-                  <div className="item-row flex justify-between items-baseline font-bold text-slate-900 text-xs">
-                    <span>{job.role}{job.employmentType === 'On-the-Job Training' ? ' (OJT)' : ''} – {job.company}</span>
-                    <span className="shrink-0 whitespace-nowrap date-col text-slate-600 font-normal text-xs">{job.startDate} – {job.current ? 'Present' : job.endDate}</span>
-                  </div>
-                  <div className="item-sub text-[11px] text-slate-600 italic">
-                    {job.employmentType} · {job.location}
-                  </div>
-                  <ul className="list-disc list-outside ml-4 space-y-0.5 text-slate-700 text-xs">
-                    {job.responsibilities.slice(0, 2).map((resp, i) => (
-                      <li key={i}>{resp}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-
-            {/* Projects */}
-            <div className="space-y-2.5 compact-block">
-              <h2 className="section-title text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-0.5">
-                Projects
-              </h2>
-
-              {projects.map((proj) => {
-                const bullets = proj.resumeBulletPoints ?? proj.technicalFeatures.slice(0, 2);
-                const displayUrl = proj.liveUrl ? proj.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
-                return (
-                  <div key={proj.id} className="project-item space-y-0.5 compact-block">
-                    <div className="item-row flex justify-between items-baseline font-bold text-slate-900 text-xs">
-                      <span>{proj.resumeTitle ?? proj.title}</span>
-                      {displayUrl && (
-                        <a
-                          href={proj.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-[11px] font-normal text-slate-600 hover:text-emerald-700 hover:underline"
-                        >
-                          {displayUrl}
-                        </a>
-                      )}
-                    </div>
-                    <div className="item-sub text-[11px] text-slate-600 italic">
-                      {proj.resumeTechStack ?? proj.tags.slice(0, 5).join(' · ')}
-                    </div>
-                    <ul className="list-disc list-outside ml-4 space-y-0.5 text-slate-700 text-xs">
-                      {bullets.map((b, idx) => (
-                        <li key={idx}>{b}</li>
-                      ))}
-                    </ul>
-                  </div>
-                );
-              })}
             </div>
 
             {/* Education */}
