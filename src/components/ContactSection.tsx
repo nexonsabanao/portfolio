@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { profileData } from '../data/portfolioData';
+import { Reveal } from './Reveal';
 
 export const ContactSection: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -73,10 +74,10 @@ export const ContactSection: React.FC = () => {
   return (
     <section
       id="contact"
-      className="py-16 md:py-24 border-t border-slate-200/80 dark:border-slate-800/80"
+      className="py-10 md:py-14 border-t border-slate-200/80 dark:border-slate-800/80"
       aria-label="Contact Section"
     >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-10">
+      <Reveal className="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
         {/* Header */}
         <div className="space-y-1">
           <div className="text-xs uppercase tracking-widest font-mono text-emerald-600 dark:text-emerald-400 font-semibold">
@@ -88,16 +89,16 @@ export const ContactSection: React.FC = () => {
         </div>
 
         {/* 2-Column Grid: Contact Information & Direct Message Form */}
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-8 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-5 items-start">
           
           {/* Left Column: Direct Contact Info & Socials */}
           <div className="md:col-span-2 space-y-4">
 
             {/* Phone & Location */}
-            <div className="p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
+            <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3 text-sm">
               <div>
                 <span className="text-slate-500 dark:text-slate-400 font-semibold block mb-0.5">
-                  Phone / Mobile:
+                  Phone:
                 </span>
                 <a
                   href={`tel:${profileData.phone}`}
@@ -118,12 +119,12 @@ export const ContactSection: React.FC = () => {
             </div>
 
             {/* Social & Developer Profiles */}
-            <div className="p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+            <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
               <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                Social & Developer Profiles
+                Links
               </div>
               
-              <div className="flex flex-col gap-2 text-xs">
+              <div className="flex flex-col gap-2 text-sm">
                 {profileData.facebookUrl && (
                   <a
                     href={profileData.facebookUrl}
@@ -132,7 +133,7 @@ export const ContactSection: React.FC = () => {
                     className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 border border-slate-200/80 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                   >
                     <span className="font-semibold">Facebook</span>
-                    <span className="text-[11px] text-slate-500 dark:text-slate-400">@Niccosy1</span>
+                    <span className="text-xs text-slate-500 dark:text-slate-400">@Niccosy1</span>
                   </a>
                 )}
 
@@ -144,7 +145,7 @@ export const ContactSection: React.FC = () => {
                     className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 border border-slate-200/80 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                   >
                     <span className="font-semibold">Instagram</span>
-                    <span className="text-[11px] text-slate-500 dark:text-slate-400">@akroma_22</span>
+                    <span className="text-xs text-slate-500 dark:text-slate-400">@akroma_22</span>
                   </a>
                 )}
 
@@ -156,7 +157,7 @@ export const ContactSection: React.FC = () => {
                     className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 border border-slate-200/80 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                   >
                     <span className="font-semibold">GitHub</span>
-                    <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">github.com/nexonsabanao</span>
+                    <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">github.com/nexonsabanao</span>
                   </a>
                 )}
               </div>
@@ -165,21 +166,21 @@ export const ContactSection: React.FC = () => {
           </div>
 
           {/* Right Column: Send Message Form */}
-          <div className="md:col-span-3 p-6 sm:p-7 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+          <div className="md:col-span-3 p-5 sm:p-6 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
             <h3 className="text-base font-bold text-slate-900 dark:text-white mb-1">
               Send a Direct Message
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mb-5">
-              Fill out the form below to send an instant message directly to <a href={`mailto:${profileData.email}`} className="font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">{profileData.email}</a>.
+            <p className="text-sm text-slate-500 dark:text-slate-400 mb-5">
+              Send a message to <a href={`mailto:${profileData.email}`} className="font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">{profileData.email}</a>.
             </p>
 
             {status === 'success' ? (
               <div className="py-10 text-center space-y-3">
                 <div className="text-base font-bold text-emerald-700 dark:text-emerald-400">
-                  Message Sent Successfully!
+                  Message Sent
                 </div>
-                <p className="text-xs text-slate-600 dark:text-slate-300">
-                  Thank you for reaching out. Nexon will reply to your message promptly.
+                <p className="text-sm text-slate-600 dark:text-slate-300">
+                  Thanks for your message. Nexon will reply soon.
                 </p>
                 <button
                   type="button"
@@ -190,7 +191,7 @@ export const ContactSection: React.FC = () => {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+              <form onSubmit={handleSubmit} className="space-y-4 text-sm">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1">
                     <label htmlFor="name" className="font-semibold text-slate-700 dark:text-slate-300">
@@ -201,7 +202,7 @@ export const ContactSection: React.FC = () => {
                       id="name"
                       name="name"
                       required
-                      placeholder="Your full name"
+                      placeholder="e.g. Bill Gates"
                       value={formData.name}
                       onChange={handleChange}
                       className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500"
@@ -217,10 +218,10 @@ export const ContactSection: React.FC = () => {
                       id="email"
                       name="email"
                       required
-                      placeholder="name@company.com"
+                      placeholder="e.g. name@company.com"
                       value={formData.email}
                       onChange={handleChange}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-900 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500"
                     />
                   </div>
                 </div>
@@ -275,7 +276,7 @@ export const ContactSection: React.FC = () => {
           </div>
 
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 };
