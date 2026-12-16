@@ -2,20 +2,151 @@ import React, { useState } from 'react';
 import { technicalSkills } from '../data/portfolioData';
 import { Reveal } from './Reveal';
 
+interface SkillIcon {
+  short: string;
+  icon: React.ReactNode;
+}
+
+const iconProps = {
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 1.8,
+  strokeLinecap: 'round' as const,
+  strokeLinejoin: 'round' as const,
+  'aria-hidden': true,
+  className: 'w-5 h-5',
+};
+
+const skillIcons: Record<string, SkillIcon> = {
+  'TypeScript & JavaScript': {
+    short: 'TS / JS',
+    icon: (
+      <svg {...iconProps}>
+        <polyline points="16 18 22 12 16 6" />
+        <polyline points="8 6 2 12 8 18" />
+      </svg>
+    ),
+  },
+  'React': {
+    short: 'React',
+    icon: (
+      <svg {...iconProps}>
+        <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
+        <ellipse cx="12" cy="12" rx="9.5" ry="4" />
+        <ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(60 12 12)" />
+        <ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(120 12 12)" />
+      </svg>
+    ),
+  },
+  'Tailwind CSS': {
+    short: 'Tailwind',
+    icon: (
+      <svg {...iconProps}>
+        <path d="M3 8h11a3 3 0 1 0-3-3" />
+        <path d="M3 12h15a3 3 0 1 1-3 3" />
+        <path d="M3 16h7" />
+      </svg>
+    ),
+  },
+  'Python': {
+    short: 'Python',
+    icon: (
+      <svg {...iconProps}>
+        <polyline points="4 17 10 11 4 5" />
+        <line x1="12" y1="19" x2="20" y2="19" />
+      </svg>
+    ),
+  },
+  'Kotlin': {
+    short: 'Kotlin',
+    icon: (
+      <svg {...iconProps}>
+        <rect x="6" y="2" width="12" height="20" rx="2" />
+        <path d="M11 18h2" />
+      </svg>
+    ),
+  },
+  'C++': {
+    short: 'C++',
+    icon: (
+      <svg {...iconProps}>
+        <path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1" />
+        <path d="M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1" />
+      </svg>
+    ),
+  },
+  'Flutter & Dart': {
+    short: 'Flutter',
+    icon: (
+      <svg {...iconProps}>
+        <polygon points="12 2 2 7 12 12 22 7 12 2" />
+        <polyline points="2 12 12 17 22 12" />
+        <polyline points="2 17 12 22 22 17" />
+      </svg>
+    ),
+  },
+  'Android Studio & XML': {
+    short: 'Android',
+    icon: (
+      <svg {...iconProps}>
+        <rect x="4" y="3" width="16" height="18" rx="2" />
+        <path d="M4 9h16" />
+        <path d="M10 9v12" />
+      </svg>
+    ),
+  },
+  'Firebase Firestore & Cloud': {
+    short: 'Firebase',
+    icon: (
+      <svg {...iconProps}>
+        <path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3 1-5 1-8z" />
+      </svg>
+    ),
+  },
+  'ESP32 & Arduino (LilyGO TTGO T-SIM)': {
+    short: 'ESP32',
+    icon: (
+      <svg {...iconProps}>
+        <rect x="7" y="7" width="10" height="10" rx="1" />
+        <path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" />
+      </svg>
+    ),
+  },
+  'Microsoft Excel (Data Management)': {
+    short: 'Excel',
+    icon: (
+      <svg {...iconProps}>
+        <rect x="3" y="3" width="18" height="18" rx="1" />
+        <path d="M3 9h18M3 15h18M9 3v18M15 3v18" />
+      </svg>
+    ),
+  },
+  'Microsoft Word & PowerPoint': {
+    short: 'Word',
+    icon: (
+      <svg {...iconProps}>
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <polyline points="14 2 14 8 20 8" />
+        <path d="M8 13h8M8 17h8" />
+      </svg>
+    ),
+  },
+};
+
+const fallbackIcon: SkillIcon = {
+  short: 'Skill',
+  icon: (
+    <svg {...iconProps}>
+      <circle cx="12" cy="12" r="9" />
+    </svg>
+  ),
+};
+
 export const SkillsSection: React.FC = () => {
-  const [activeCategory, setActiveCategory] = useState<string>('all');
+  const [selectedSkillName, setSelectedSkillName] = useState<string>(technicalSkills[0]?.name ?? '');
 
-  const categories = [
-    { id: 'all', label: 'All Skills' },
-    { id: 'programming', label: 'Programming' },
-    { id: 'mobile_cloud', label: 'Mobile & Cloud' },
-    { id: 'hardware_iot', label: 'Hardware & IoT' },
-    { id: 'office_data', label: 'Office & Data' },
-  ];
-
-  const filteredSkills = technicalSkills.filter((skill) =>
-    activeCategory === 'all' ? true : skill.category === activeCategory
-  );
+  const selectedSkill = technicalSkills.find((skill) => skill.name === selectedSkillName) ?? null;
 
   return (
     <section
@@ -23,9 +154,9 @@ export const SkillsSection: React.FC = () => {
       className="py-10 md:py-14 border-t border-slate-200/80 dark:border-slate-800/80"
       aria-label="Technical Skills"
     >
-      <Reveal className="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
+      <Reveal className="max-w-5xl mx-auto px-4 sm:px-6 space-y-5">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div className="space-y-1">
             <div className="text-xs uppercase tracking-widest font-mono text-emerald-600 dark:text-emerald-400 font-semibold">
               What I Use
@@ -34,76 +165,68 @@ export const SkillsSection: React.FC = () => {
               Skills
             </h2>
           </div>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
+            Click an icon to see my level and details.
+          </p>
+        </div>
 
-          {/* Clean text filter buttons */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 text-sm">
-            {categories.map((cat) => (
+        {/* Compact Icon Grid */}
+        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2">
+          {technicalSkills.map((skill) => {
+            const meta = skillIcons[skill.name] ?? fallbackIcon;
+            const isActive = selectedSkillName === skill.name;
+            return (
               <button
-                key={cat.id}
-                onClick={() => setActiveCategory(cat.id)}
-                className={`px-3 py-1.5 rounded-lg font-medium transition-colors whitespace-nowrap cursor-pointer ${
-                  activeCategory === cat.id
-                    ? 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-slate-950'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                key={skill.name}
+                type="button"
+                onClick={() => setSelectedSkillName(skill.name)}
+                aria-pressed={isActive}
+                title={skill.name}
+                className={`flex flex-col items-center justify-center gap-1.5 px-2 py-3 rounded-xl border transition-all duration-200 cursor-pointer ${
+                  isActive
+                    ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500/60 text-emerald-700 dark:text-emerald-300 -translate-y-0.5 shadow-xs'
+                    : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-emerald-500/40 hover:-translate-y-0.5'
                 }`}
               >
-                {cat.label}
+                {meta.icon}
+                <span className="text-xs font-semibold leading-none">{meta.short}</span>
               </button>
-            ))}
-          </div>
+            );
+          })}
         </div>
 
-        {/* Python Highlight Banner */}
-        <div className="p-5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
-              Main Language
+        {/* Selected Skill Details */}
+        {selectedSkill && (
+          <div
+            key={selectedSkill.name}
+            className="animate-fade-up p-4 sm:p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2 shadow-xs"
+            aria-live="polite"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                {selectedSkill.name}
+              </h3>
+              <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900/60 px-3 py-1 rounded-full">
+                {selectedSkill.level}
+              </span>
             </div>
-            <div className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-              Python
-            </div>
-            <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-2xl">
-              Scripting, automation, data work, and API integrations.
-            </p>
-          </div>
-          <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900/60 px-3 py-1 rounded-full shrink-0">
-            Intermediate
-          </span>
-        </div>
 
-        {/* Clean Skills List */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {filteredSkills.map((skill) => (
-            <div
-              key={skill.name}
-              className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/40 hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between space-y-2"
-            >
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="text-base font-bold text-slate-900 dark:text-white">
-                  {skill.name}
+            {selectedSkill.highlightText && (
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                {selectedSkill.highlightText}
+              </p>
+            )}
+
+            <div className="text-xs text-slate-500 dark:text-slate-400 flex flex-wrap gap-x-2 gap-y-1 pt-1">
+              {selectedSkill.tags.map((tag, i) => (
+                <span key={tag}>
+                  {i > 0 && <span className="mr-2">·</span>}
+                  {tag}
                 </span>
-                <span className="text-xs font-mono text-emerald-700 dark:text-emerald-400 font-semibold">
-                  {skill.level}
-                </span>
-              </div>
-
-              {skill.highlightText && (
-                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  {skill.highlightText}
-                </p>
-              )}
-
-              <div className="text-xs text-slate-500 dark:text-slate-400 flex flex-wrap gap-x-2">
-                {skill.tags.map((tag, i) => (
-                  <span key={tag}>
-                    {i > 0 && <span className="mr-2">·</span>}
-                    {tag}
-                  </span>
-                ))}
-              </div>
+              ))}
             </div>
-          ))}
-        </div>
+          </div>
+        )}
       </Reveal>
     </section>
   );
