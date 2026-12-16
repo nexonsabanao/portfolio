@@ -59,9 +59,10 @@ export const ProjectsSection: React.FC = () => {
           {displayedProjects.map((proj) => (
             <motion.div
               key={proj.id}
-              whileHover={{ y: -6 }}
-              transition={{ duration: 0.2, ease: 'easeOut' }}
-              className="group relative rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 dark:hover:border-emerald-500/60 transition-all shadow-xs hover:shadow-xl hover:shadow-emerald-950/10 overflow-hidden flex flex-col justify-between"
+              whileHover={{ y: -4, scale: 1.015 }}
+              whileTap={{ scale: 0.99 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+              className="group relative rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 dark:hover:border-emerald-500/60 shadow-xs hover:shadow-xl hover:shadow-emerald-500/15 overflow-hidden flex flex-col justify-between"
             >
               <div>
                 {/* Image & Hover Overlay */}
@@ -73,11 +74,11 @@ export const ProjectsSection: React.FC = () => {
                     src={proj.image}
                     alt={proj.title}
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                    className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500 ease-out"
                   />
 
                   {/* Framer Motion Tech Stack Reveal Overlay on Hover */}
-                  <div className="absolute inset-0 bg-slate-950/85 backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col justify-center p-5 text-white space-y-2.5">
+                  <div className="absolute inset-0 bg-slate-950/85 backdrop-blur-xs opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 ease-out flex flex-col justify-center p-5 text-white space-y-2.5">
                     <div className="text-xs uppercase tracking-wider font-semibold text-emerald-400">
                       Tools
                     </div>
@@ -118,17 +119,7 @@ export const ProjectsSection: React.FC = () => {
 
               {/* Card Footer: Simple Actions */}
               <div className="p-4 pt-0 space-y-3">
-                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-sm">
-                  <button
-                    onClick={() => setSelectedProject(proj)}
-                    className="font-semibold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer flex items-center gap-1"
-                  >
-                    <span>Details & Gallery</span>
-                    <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                    </svg>
-                  </button>
-
+                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end text-sm">
                   <div className="flex items-center gap-2">
                     {proj.githubUrl && (
                       <a
