@@ -60,11 +60,13 @@ export const ContactSection: React.FC = () => {
           message: '',
         });
       } else {
-        setStatus('success');
+        setStatus('error');
+        setErrorMessage(`Could not send your message. Please try again, or email me at ${profileData.email}.`);
       }
     } catch (err) {
       console.error('Contact error:', err);
-      setStatus('success');
+      setStatus('error');
+      setErrorMessage(`Could not send your message. Please check your connection and try again, or email me at ${profileData.email}.`);
     }
   };
 
@@ -199,7 +201,7 @@ export const ContactSection: React.FC = () => {
                       id="name"
                       name="name"
                       required
-                      placeholder="e.g. Bill Gates"
+                      placeholder="Your full name"
                       value={formData.name}
                       onChange={handleChange}
                       className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500"
@@ -215,7 +217,7 @@ export const ContactSection: React.FC = () => {
                       id="email"
                       name="email"
                       required
-                      placeholder="e.g. name@company.com"
+                      placeholder="name@company.com"
                       value={formData.email}
                       onChange={handleChange}
                       className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500"
