@@ -10,15 +10,12 @@ import avatarImg from '../assets/images/grad_pic.JPG';
 import projectNutriorityImg from '../assets/images/nutriority_showcase_v2_1790691562399.jpg';
 import projectFloodAlertImg from '../assets/images/briane_flood_alert_showcase_1790692098215.jpg';
 
-// ServEm Showcase Image Assets (single balanced banner with both platforms)
-import projectServemBannerImg from '../assets/images/servem_showcase_balanced.jpg';
-
 export const profileData: ProfileData = {
   name: 'Nexon Jr. Y. Sabañao',
   fullNameFormal: 'Nexon Jr. Y. Sabañao',
   degree: 'Bachelor of Science in Information Technology',
   executiveHeadline:
-    'BS Information Technology graduate with hands-on experience developing full-stack web applications (React, TypeScript), mobile apps (Flutter, Android Kotlin), embedded IoT systems (ESP32, C++), and operational data management in Excel. Adaptable, fast learner, and eager to contribute to software development and technical IT roles.',
+    'BS Information Technology graduate with hands-on experience developing full-stack web applications (React, TypeScript), mobile apps (Flutter, Android Kotlin), embedded IoT systems (ESP32, C++), and operational data management in Excel. Currently a Document Controller at Asia Structural Developer Corp. Adaptable, fast learner, and eager to contribute to software development and technical IT roles.',
   email: 'nexonjrsabanao@gmail.com',
   phone: '+639167306105',
   location: 'Trece Martires, Cavite, Philippines 4109',
@@ -46,9 +43,9 @@ export const profileData: ProfileData = {
   ],
   corePillars: [
     {
-      title: 'Full-Stack Web & Marketplace Systems',
+      title: 'Modern Web Application Development',
       description:
-        'Developed ServEm, a community service marketplace with dual-role architecture for booking tasks or offering skills, category search, and appointment scheduling.',
+        'Built responsive, component-driven web applications with React, TypeScript, and Tailwind CSS, with clean state management and accessible user interfaces.',
       metrics: 'React · TypeScript · Tailwind CSS · REST APIs',
     },
     {
@@ -67,7 +64,7 @@ export const profileData: ProfileData = {
 };
 
 export const technicalSkills: TechnicalSkill[] = [
-  // Web & Full-Stack (ServEm & Modern Web)
+  // Web & Full-Stack
   {
     name: 'TypeScript & JavaScript',
     category: 'programming',
@@ -118,14 +115,6 @@ export const technicalSkills: TechnicalSkill[] = [
     highlightText: 'Embedded microcontroller logic, Arduino firmware, and memory-efficient algorithms',
     tags: ['Embedded Systems', 'Algorithms', 'Firmware'],
   },
-  {
-    name: 'Java',
-    category: 'programming',
-    level: 'Intermediate',
-    featured: false,
-    highlightText: 'Object-oriented programming principles, data structures, and application development',
-    tags: ['OOP', 'Software Dev', 'Application Logic'],
-  },
 
   // Mobile & Cloud
   {
@@ -152,14 +141,6 @@ export const technicalSkills: TechnicalSkill[] = [
     highlightText: 'Real-time cloud database, authentication, and document synchronization',
     tags: ['Cloud NoSQL', 'Authentication', 'Realtime Sync'],
   },
-  {
-    name: 'HTML5 & CSS3',
-    category: 'mobile_cloud',
-    level: 'Intermediate',
-    featured: false,
-    highlightText: 'Semantic web markup, accessibility (a11y), responsive design, and CSS variables',
-    tags: ['Semantic HTML', 'CSS Grid/Flexbox', 'Accessibility'],
-  },
 
   // Hardware & IoT
   {
@@ -169,24 +150,6 @@ export const technicalSkills: TechnicalSkill[] = [
     featured: true,
     highlightText: 'Sensor data processing, GSM/cellular emergency telemetry, and board wiring',
     tags: ['IoT', 'Microcontrollers', 'GSM Alerts', 'Telemetry'],
-  },
-  {
-    name: 'STM32',
-    category: 'hardware_iot',
-    level: 'Familiar',
-    featured: false,
-    highlightText: 'ARM Cortex embedded firmware development and GPIO peripherals',
-    tags: ['Embedded', 'ARM Cortex', 'Hardware'],
-  },
-
-  // Design & Media Tools
-  {
-    name: 'Adobe Creative Suite & Canva',
-    category: 'design_tools',
-    level: 'Intermediate',
-    featured: false,
-    highlightText: 'Graphic asset design, UI mockups, vector artwork (Photoshop, Illustrator, Animate), and Figma workflows',
-    tags: ['UI Mockups', 'Vector Graphics', 'Visual Assets'],
   },
 
   // Office & Operational Tools
@@ -210,13 +173,13 @@ export const technicalSkills: TechnicalSkill[] = [
 
 export const accomplishmentMetrics: AccomplishmentMetric[] = [
   {
-    id: 'servem-platform-metric',
-    metric: 'Full-Stack Web',
-    label: 'ServEm Services Marketplace',
-    context: 'React, TypeScript & Tailwind CSS',
+    id: 'document-control',
+    metric: 'Document Control',
+    label: 'Asia Structural Developer Corp',
+    context: 'Document Management & Records',
     description:
-      'Developed an on-demand community services platform featuring dual-role accounts, category search, and appointment booking.',
-    category: 'software',
+      'Control project documents, track revisions, and maintain registers and transmittal logs for engineering and construction teams.',
+    category: 'operations',
   },
   {
     id: 'mobile-app',
@@ -248,75 +211,6 @@ export const accomplishmentMetrics: AccomplishmentMetric[] = [
 ];
 
 export const projects: ProjectItem[] = [
-  {
-    id: 'servem-platform',
-    title: 'ServEm',
-    subtitle: 'Dual-Role Services Marketplace (Flutter Mobile & React Web)',
-    resumeTitle: 'ServEm - Neighbourhood-Services Marketplace',
-    category: 'Web & Full-Stack',
-    categories: ['Android & Mobile'],
-    summary:
-      'On-demand community service marketplace connecting clients with local providers for home tasks, repairs, and cleaning. Features a cross-platform mobile app built with Flutter and a responsive web platform developed with React, TypeScript, and Tailwind CSS.',
-    fullDescription:
-      'ServEm is an on-demand service marketplace connecting community members with local providers for everyday tasks such as home repairs, cleaning, furniture assembly, and tech help. Features single-account dual-role workflows enabling users to book services as a customer or offer skills as a provider. Built with a Flutter mobile app and a responsive web platform engineered using React, TypeScript, and Tailwind CSS.',
-    image: projectServemBannerImg,
-    tags: [
-      'Flutter',
-      'Dart',
-      'React',
-      'TypeScript',
-      'Tailwind CSS',
-      'Vite',
-      'REST APIs',
-      'Mobile UI',
-    ],
-    keyHighlights: [
-      { label: 'Platform', value: 'Flutter Mobile & React Web' },
-      { label: 'Live App', value: 'servem-ph.web.app' },
-      { label: 'Tech Stack', value: 'Flutter / React / TypeScript' },
-      { label: 'Repository', value: 'github.com/nexonsabanao/ServEm' },
-    ],
-    technicalFeatures: [
-      'Developed a service marketplace connecting clients with local providers for home tasks, repairs, and cleaning',
-      'Implemented dual-role functionality enabling users to book services as a customer or list skills as a provider',
-      'Built Android mobile application using Flutter with responsive layouts and state management',
-      'Built responsive user interface using React, TypeScript, and Tailwind CSS',
-    ],
-    resumeTechStack: 'Flutter · React · TypeScript · Tailwind CSS',
-    resumeBulletPoints: [
-      'Engineered an on-demand services marketplace with dual-role architecture (customer booking & provider skill listing).',
-      'Implemented category search, appointment booking workflows, provider profiles, and responsive modern UI.',
-    ],
-    roleWorkflow: [
-      {
-        role: 'Customer',
-        badge: 'Find Local Help',
-        description:
-          'Browse service categories, filter by pricing and ratings, view provider reviews, and schedule appointments.',
-        keyFeatures: [
-          'Service categories (Repairs, Cleaning, Errands, Assembly, Tech)',
-          'Filter by price and customer ratings',
-          'Inspect provider reviews and completed task history',
-          'Direct appointment booking',
-        ],
-      },
-      {
-        role: 'Service Provider (ServMate)',
-        badge: 'Offer Skills',
-        description:
-          'List services and skills, set hourly rates, manage task availability, and receive appointment bookings.',
-        keyFeatures: [
-          'Provider profile with skill specializations',
-          'Display rating average and completed task history',
-          'Tools and supplies inclusion options',
-          'Manage schedule and service availability',
-        ],
-      },
-    ],
-    liveUrl: 'https://servem-ph.web.app/',
-    githubUrl: 'https://github.com/nexonsabanao/ServEm',
-    featured: true,
-  },
   {
     id: 'nutriority-app',
     title: 'Nutriority',
@@ -386,6 +280,29 @@ export const projects: ProjectItem[] = [
 ];
 
 export const workExperience: ExperienceItem[] = [
+  {
+    id: 'asdc-document-controller',
+    role: 'Document Controller',
+    company: 'Asia Structural Developer Corp.',
+    location: 'Philippines',
+    employmentType: 'Full-Time',
+    startDate: 'November 2026',
+    endDate: 'Present',
+    current: true,
+    summary:
+      'Manage project documents, records, and document control workflows for engineering and construction projects.',
+    responsibilities: [
+      'Maintain and control project documents, drawings, and technical records in the document management system.',
+      'Track document revisions, issue status, and approvals, and keep document registers and transmittal logs up to date.',
+      'Distribute controlled documents to project teams and stakeholders, and file electronic and physical records.',
+    ],
+    toolsUsed: [
+      'Document Management System',
+      'Microsoft Excel',
+      'Microsoft Word & PowerPoint',
+      'Document Registers & Transmittals',
+    ],
+  },
   {
     id: 'mdrrmo-assistant',
     role: 'Office Assistant',
