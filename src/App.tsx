@@ -31,7 +31,7 @@ export default function App() {
 
         {/* Main Content Area */}
         <main id="main-content">
-          <Hero onOpenAtsResume={() => setAtsResumeOpen(true)} />
+          <Hero />
 
           <SkillsSection />
 
