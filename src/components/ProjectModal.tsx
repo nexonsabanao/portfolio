@@ -185,7 +185,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             </p>
           </div>
 
-          {/* Role Workflow Breakdown (ServEm Dual-Role) */}
+          {/* Role Workflow Breakdown */}
           {project.roleWorkflow && project.roleWorkflow.length > 0 && (
             <div className="space-y-3">
               <h3 className="text-xs uppercase tracking-wider font-semibold text-emerald-700 dark:text-emerald-400">

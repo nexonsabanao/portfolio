@@ -55,17 +55,17 @@ export function generateAtsPlainTextResume(
   // Skills
   sections.push(
     `SKILLS\n` +
-      `• Languages & Web: TypeScript, JavaScript, React, Tailwind CSS, Python, C++, Java, HTML5, CSS3, REST APIs, Vite\n` +
+      `• Languages & Web: TypeScript, JavaScript, React, Tailwind CSS, Python, C++, REST APIs, Vite\n` +
       `• Mobile & Cloud: Flutter, Dart, Kotlin, Android Studio (XML Layouts), Firebase Firestore\n` +
-      `• Hardware & IoT: ESP32, Arduino (LilyGO TTGO T-SIM), STM32, Embedded C++, GSM Telemetry\n` +
-      `• Productivity & Tools: Git, GitHub, Microsoft Excel (Data Management & Reporting), Word, Canva`
+      `• Hardware & IoT: ESP32, Arduino (LilyGO TTGO T-SIM), Embedded C++, GSM Telemetry\n` +
+      `• Productivity & Tools: Document Control, Git, GitHub, Microsoft Excel (Data Management & Reporting), Word & PowerPoint`
   );
 
   // Work Experience
   const experienceText = experience
     .map(
       (job) =>
-        `${job.role} – ${job.company} (${job.startDate} - ${job.endDate})\n` +
+        `${job.role} – ${job.company} (${job.startDate} - ${job.current ? 'Present' : job.endDate})\n` +
         `${job.location}\n` +
         job.responsibilities.map((r) => `• ${r}`).join('\n')
     )

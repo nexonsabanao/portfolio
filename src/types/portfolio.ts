@@ -1,6 +1,6 @@
 export interface TechnicalSkill {
   name: string;
-  category: 'programming' | 'mobile_cloud' | 'hardware_iot' | 'design_tools' | 'office_data';
+  category: 'programming' | 'mobile_cloud' | 'hardware_iot' | 'office_data';
   level: 'Intermediate' | 'Familiar';
   featured: boolean;
   highlightText?: string;

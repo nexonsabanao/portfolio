@@ -9,7 +9,6 @@ export const SkillsSection: React.FC = () => {
     { id: 'programming', label: 'Programming' },
     { id: 'mobile_cloud', label: 'Mobile & Cloud' },
     { id: 'hardware_iot', label: 'Hardware & IoT' },
-    { id: 'design_tools', label: 'Design & Media' },
     { id: 'office_data', label: 'Office & Data' },
   ];
 
