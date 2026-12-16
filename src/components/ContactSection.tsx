@@ -221,7 +221,7 @@ export const ContactSection: React.FC = () => {
                       placeholder="e.g. name@company.com"
                       value={formData.email}
                       onChange={handleChange}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-900 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500"
                     />
                   </div>
                 </div>
