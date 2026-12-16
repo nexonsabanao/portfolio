@@ -12,7 +12,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAtsResume, onOpenA11yRepor
   };
 
   return (
-    <footer className="border-t border-slate-200 dark:border-slate-800 py-10 text-slate-500 dark:text-slate-400 text-xs">
+    <footer className="border-t border-slate-200 dark:border-slate-800 py-8 text-slate-500 dark:text-slate-400 text-sm">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <span className="font-semibold text-slate-800 dark:text-slate-200">

@@ -33,13 +33,13 @@ export default function App() {
         <main id="main-content">
           <Hero onOpenAtsResume={() => setAtsResumeOpen(true)} />
 
-          <RecruiterHighlights />
-
           <SkillsSection />
 
           <ProjectsSection />
 
           <ExperienceSection />
+
+          <RecruiterHighlights />
 
           <ContactSection />
         </main>
