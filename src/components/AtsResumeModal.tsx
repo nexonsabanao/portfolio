@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { profileData, workExperience, projects } from '../data/portfolioData';
+import { profileData, workExperience } from '../data/portfolioData';
 import { generateAtsPlainTextResume } from '../utils/portfolioLogic';
 
 interface AtsResumeModalProps {
@@ -115,15 +115,6 @@ export const AtsResumeModal: React.FC<AtsResumeModalProps> = ({ isOpen, onClose 
               text-align: center;
               color: #020617;
               line-height: 1.15;
-            }
-            .degree-title {
-              font-size: 10pt;
-              font-weight: 600;
-              text-transform: uppercase;
-              letter-spacing: 0.02em;
-              color: #334155;
-              text-align: center;
-              margin-bottom: 3px;
             }
             .contact-line {
               display: flex;
@@ -244,7 +235,7 @@ export const AtsResumeModal: React.FC<AtsResumeModalProps> = ({ isOpen, onClose 
   };
 
   const handleCopyRawAtsText = () => {
-    const text = generateAtsPlainTextResume(profileData, workExperience, projects);
+    const text = generateAtsPlainTextResume(profileData, workExperience);
     navigator.clipboard.writeText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
@@ -273,29 +264,44 @@ export const AtsResumeModal: React.FC<AtsResumeModalProps> = ({ isOpen, onClose 
             <button
               type="button"
               onClick={handleCopyRawAtsText}
-              className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+              className="p-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+              aria-label={copied ? 'Copied plain text' : 'Copy plain text'}
+              title={copied ? 'Copied!' : 'Copy plain text'}
             >
-              {copied ? 'Copied Plain Text!' : 'Copy Plain Text'}
+              {copied ? (
+                <svg className="w-4 h-4 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              ) : (
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <rect x="9" y="9" width="11" height="11" rx="2" strokeLinecap="round" strokeLinejoin="round" />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                </svg>
+              )}
             </button>
 
             <button
               type="button"
               onClick={handlePrint}
-              className="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition-colors shadow-xs cursor-pointer flex items-center gap-1.5"
+              className="p-2 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition-colors shadow-xs cursor-pointer"
+              aria-label="Print or download resume"
+              title="Print / Download"
             >
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
               </svg>
-              <span>Print / Download</span>
             </button>
 
             <button
               type="button"
               onClick={onClose}
-              className="px-2.5 py-1.5 text-xs text-slate-500 hover:text-slate-900 dark:hover:text-white rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer"
+              className="p-2 text-slate-500 hover:text-slate-900 dark:hover:text-white rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer"
               aria-label="Close Resume"
+              title="Close"
             >
-              Close
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 6l12 12M18 6L6 18" />
+              </svg>
             </button>
           </div>
         </div>
@@ -309,9 +315,6 @@ export const AtsResumeModal: React.FC<AtsResumeModalProps> = ({ isOpen, onClose 
               <h1 className="text-2xl sm:text-3xl font-bold tracking-tight uppercase text-slate-950">
                 {profileData.fullNameFormal}
               </h1>
-              <div className="degree-title text-xs font-semibold text-slate-700 uppercase mt-0.5">
-                {profileData.degree} · Cavite State University
-              </div>
               <div className="contact-line text-xs text-slate-600 flex flex-wrap justify-center items-center gap-x-2.5 mt-1">
                 <span>{profileData.phone}</span>
                 <span>·</span>
@@ -331,6 +334,30 @@ export const AtsResumeModal: React.FC<AtsResumeModalProps> = ({ isOpen, onClose 
               <p className="text-xs text-slate-700 leading-relaxed">
                 {profileData.executiveHeadline}
               </p>
+            </div>
+
+            {/* Work Experience */}
+            <div className="space-y-1.5 compact-block">
+              <h2 className="section-title text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-0.5">
+                Work Experience
+              </h2>
+
+              {workExperience.map((job) => (
+                <div key={job.id} className="space-y-0.5 compact-block">
+                  <div className="item-row flex justify-between items-baseline font-bold text-slate-900 text-xs">
+                    <span>{job.role}{job.employmentType === 'On-the-Job Training' ? ' (OJT)' : ''} – {job.company}</span>
+                    <span className="shrink-0 whitespace-nowrap date-col text-slate-600 font-normal text-xs">{job.startDate} – {job.current ? 'Present' : job.endDate}</span>
+                  </div>
+                  <div className="item-sub text-[11px] text-slate-600 italic">
+                    {job.employmentType} · {job.location}
+                  </div>
+                  <ul className="list-disc list-outside ml-4 space-y-0.5 text-slate-700 text-xs">
+                    {job.responsibilities.map((resp, i) => (
+                      <li key={i}>{resp}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
 
             {/* Skills */}
@@ -354,67 +381,6 @@ export const AtsResumeModal: React.FC<AtsResumeModalProps> = ({ isOpen, onClose 
               </ul>
             </div>
 
-            {/* Work Experience */}
-            <div className="space-y-1.5 compact-block">
-              <h2 className="section-title text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-0.5">
-                Work Experience
-              </h2>
-
-              {workExperience.map((job) => (
-                <div key={job.id} className="space-y-0.5 compact-block">
-                  <div className="item-row flex justify-between items-baseline font-bold text-slate-900 text-xs">
-                    <span>{job.role}{job.employmentType === 'On-the-Job Training' ? ' (OJT)' : ''} – {job.company}</span>
-                    <span className="shrink-0 whitespace-nowrap date-col text-slate-600 font-normal text-xs">{job.startDate} – {job.current ? 'Present' : job.endDate}</span>
-                  </div>
-                  <div className="item-sub text-[11px] text-slate-600 italic">
-                    {job.employmentType} · {job.location}
-                  </div>
-                  <ul className="list-disc list-outside ml-4 space-y-0.5 text-slate-700 text-xs">
-                    {job.responsibilities.slice(0, 2).map((resp, i) => (
-                      <li key={i}>{resp}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-
-            {/* Projects */}
-            <div className="space-y-2.5 compact-block">
-              <h2 className="section-title text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-0.5">
-                Projects
-              </h2>
-
-              {projects.map((proj) => {
-                const bullets = proj.resumeBulletPoints ?? proj.technicalFeatures.slice(0, 2);
-                const displayUrl = proj.liveUrl ? proj.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
-                return (
-                  <div key={proj.id} className="project-item space-y-0.5 compact-block">
-                    <div className="item-row flex justify-between items-baseline font-bold text-slate-900 text-xs">
-                      <span>{proj.resumeTitle ?? proj.title}</span>
-                      {displayUrl && (
-                        <a
-                          href={proj.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-[11px] font-normal text-slate-600 hover:text-emerald-700 hover:underline"
-                        >
-                          {displayUrl}
-                        </a>
-                      )}
-                    </div>
-                    <div className="item-sub text-[11px] text-slate-600 italic">
-                      {proj.resumeTechStack ?? proj.tags.slice(0, 5).join(' · ')}
-                    </div>
-                    <ul className="list-disc list-outside ml-4 space-y-0.5 text-slate-700 text-xs">
-                      {bullets.map((b, idx) => (
-                        <li key={idx}>{b}</li>
-                      ))}
-                    </ul>
-                  </div>
-                );
-              })}
-            </div>
-
             {/* Education */}
             <div className="space-y-0.5 compact-block">
               <h2 className="section-title text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-0.5">
@@ -435,4 +401,3 @@ export const AtsResumeModal: React.FC<AtsResumeModalProps> = ({ isOpen, onClose 
     </div>
   );
 };
-

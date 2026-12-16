@@ -63,11 +63,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
             <div className="space-y-0.5 pr-4">
               <div className="inline-flex items-center gap-2">
-                <span className="text-[11px] uppercase tracking-wider font-mono font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
+                <span className="text-xs uppercase tracking-wider font-mono font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
                   {getProjectCategories(project).join(' · ')}
                 </span>
                 {project.githubUrl && (
-                  <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 hidden sm:inline">
+                  <span className="text-xs font-mono text-slate-500 dark:text-slate-400 hidden sm:inline">
                     Open Source
                   </span>
                 )}
@@ -164,7 +164,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                   key={i}
                   className="p-3 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800/80"
                 >
-                  <div className="text-[10px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">
+                  <div className="text-xs uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">
                     {hl.label}
                   </div>
                   <div className="text-xs font-bold text-slate-900 dark:text-white mt-0.5 truncate">
@@ -185,7 +185,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             </p>
           </div>
 
-          {/* Role Workflow Breakdown */}
+          {/* Role Workflow Breakdown (ServEm Dual-Role) */}
           {project.roleWorkflow && project.roleWorkflow.length > 0 && (
             <div className="space-y-3">
               <h3 className="text-xs uppercase tracking-wider font-semibold text-emerald-700 dark:text-emerald-400">
@@ -201,7 +201,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                       <span className="text-sm font-bold text-slate-900 dark:text-white">
                         {rw.role}
                       </span>
-                      <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-500/20">
+                      <span className="text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-500/20">
                         {rw.badge}
                       </span>
                     </div>
@@ -240,7 +240,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               {project.tags.map((t) => (
                 <span
                   key={t}
-                  className="font-mono text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700"
+                  className="font-mono text-xs bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700"
                 >
                   {t}
                 </span>

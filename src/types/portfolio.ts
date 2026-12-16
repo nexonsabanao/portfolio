@@ -3,7 +3,6 @@ export interface TechnicalSkill {
   category: 'programming' | 'mobile_cloud' | 'hardware_iot' | 'office_data';
   level: 'Intermediate' | 'Familiar';
   featured: boolean;
-  highlightText?: string;
   tags: string[];
 }
 

@@ -62,15 +62,15 @@ export const AccessibilityReportModal: React.FC<AccessibilityReportModalProps> =
         {/* High-Level Score Banner */}
         <div className="grid grid-cols-3 gap-3 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/40 text-center">
           <div>
-            <div className="text-[11px] text-emerald-800 dark:text-emerald-300 font-semibold uppercase">Standard</div>
+            <div className="text-xs text-emerald-800 dark:text-emerald-300 font-semibold uppercase">Standard</div>
             <div className="text-base font-bold text-emerald-900 dark:text-emerald-100">{accessibilityReportData.wcagLevel}</div>
           </div>
           <div>
-            <div className="text-[11px] text-emerald-800 dark:text-emerald-300 font-semibold uppercase">Score</div>
+            <div className="text-xs text-emerald-800 dark:text-emerald-300 font-semibold uppercase">Score</div>
             <div className="text-base font-bold font-mono text-emerald-700 dark:text-emerald-300">{accessibilityReportData.overallScore}</div>
           </div>
           <div>
-            <div className="text-[11px] text-emerald-800 dark:text-emerald-300 font-semibold uppercase">Contrast</div>
+            <div className="text-xs text-emerald-800 dark:text-emerald-300 font-semibold uppercase">Contrast</div>
             <div className="text-base font-bold font-mono text-emerald-700 dark:text-emerald-300">{accessibilityReportData.contrastRatio}</div>
           </div>
         </div>
@@ -88,7 +88,7 @@ export const AccessibilityReportModal: React.FC<AccessibilityReportModalProps> =
                   <div className="font-semibold text-slate-900 dark:text-slate-100">
                     {c.rule}
                   </div>
-                  <div className="text-slate-500 dark:text-slate-400 text-[11px]">
+                  <div className="text-slate-500 dark:text-slate-400 text-xs">
                     {c.requirement}
                   </div>
                 </div>

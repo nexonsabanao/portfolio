@@ -79,16 +79,16 @@ const mockProfile: ProfileData = {
 
 const mockExperience: ExperienceItem[] = [
   {
-    id: 'mdrrmo',
+    id: 'asdc-document-controller',
     role: 'Document Controller',
-    company: 'Asia Structural Developer Corp.',
-    location: 'Cavite, Philippines',
-    employmentType: 'On-the-Job Training',
-    startDate: 'Feb 2026',
-    endDate: 'May 2026',
-    current: false,
-    summary: 'Administrative and operational support',
-    responsibilities: ['Managed records in Excel', 'Assisted in drills'],
+    company: 'Asia Structural Developer Corporation',
+    location: 'Philippines',
+    employmentType: 'Full-Time',
+    startDate: 'November 2026',
+    endDate: 'Present',
+    current: true,
+    summary: 'Document control and records management',
+    responsibilities: ['Managed project documents', 'Tracked revisions'],
     toolsUsed: ['Excel'],
   },
 ];
@@ -127,10 +127,15 @@ test('getUniqueProjectTags collects unique tags', () => {
   assert.equal(tags.length, 6);
 });
 
-test('generateAtsPlainTextResume includes project, summary, and experience', () => {
+test('generateAtsPlainTextResume has summary, experience, skills, and education without projects', () => {
   const resume = generateAtsPlainTextResume(mockProfile, mockExperience, mockProjects);
   assert.ok(resume.includes('NEXON JR. Y. SABAÑAO'));
-  assert.ok(resume.includes('Workout & Nutrition Planner Android App'));
-  assert.ok(resume.includes('Kotlin'));
-  assert.ok(resume.includes('Asia Structural Developer Corp.'));
+  assert.ok(resume.includes('SUMMARY'));
+  assert.ok(resume.includes('WORK EXPERIENCE'));
+  assert.ok(resume.includes('SKILLS'));
+  assert.ok(resume.includes('EDUCATION'));
+  assert.ok(resume.includes('Asia Structural Developer Corporation'));
+  assert.ok(resume.includes('(November 2026 - Present)'));
+  assert.ok(!resume.includes('PROJECTS'));
+  assert.ok(!resume.includes('Workout & Nutrition Planner Android App'));
 });

@@ -16,10 +16,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAtsResume }) => {
 
   const navLinks = [
     { id: 'hero', label: 'Overview', href: '#hero' },
-    { id: 'education', label: 'Education', href: '#education' },
     { id: 'skills', label: 'Skills', href: '#skills' },
     { id: 'projects', label: 'Projects', href: '#projects' },
     { id: 'experience', label: 'Experience', href: '#experience' },
+    { id: 'education', label: 'Education', href: '#education' },
     { id: 'contact', label: 'Contact', href: '#contact' },
   ];
 
@@ -36,7 +36,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAtsResume }) => {
         return;
       }
 
-      const sectionIds = ['hero', 'education', 'skills', 'projects', 'experience', 'contact'];
+      const sectionIds = ['hero', 'skills', 'projects', 'experience', 'education', 'contact'];
       const scrollPos = window.scrollY + 140;
 
       for (let i = sectionIds.length - 1; i >= 0; i--) {
@@ -96,7 +96,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAtsResume }) => {
         
         {/* Clean Original Navigation Text Links */}
         <nav
-          className="hidden md:flex items-center gap-7 text-xs font-medium"
+          className="hidden md:flex items-center gap-7 text-sm font-medium"
           aria-label="Primary Navigation"
         >
           {navLinks.map((link) => {
@@ -122,7 +122,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAtsResume }) => {
         <div className="md:hidden">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            className="px-3 py-1.5 text-sm font-medium text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
             aria-label="Toggle menu"
           >
             {mobileMenuOpen ? 'Close Menu' : 'Menu'}
@@ -130,7 +130,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAtsResume }) => {
         </div>
 
         {/* Action Controls */}
-        <div className="flex items-center gap-2.5 text-xs">
+        <div className="flex items-center gap-2.5 text-sm">
           <button
             onClick={onOpenAtsResume}
             className="px-3.5 py-1.5 rounded-lg font-medium bg-emerald-600 text-white hover:bg-emerald-500 dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-slate-950 transition-colors cursor-pointer"
@@ -141,7 +141,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAtsResume }) => {
           {/* Theme switch button */}
           <button
             onClick={toggleTheme}
-            className="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors border border-slate-200 dark:border-slate-800 cursor-pointer"
+            className="px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors border border-slate-200 dark:border-slate-800 cursor-pointer"
             aria-label="Toggle light/dark theme"
           >
             {theme === 'dark' ? 'Light' : 'Dark'}
@@ -151,7 +151,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAtsResume }) => {
 
       {/* Mobile Dropdown Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden px-5 py-3 space-y-2 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-xs shadow-md">
+        <div className="md:hidden px-5 py-3 space-y-2 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-sm shadow-md">
           {navLinks.map((link) => {
             const isActive = activeSection === link.id;
             return (

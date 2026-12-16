@@ -10,13 +10,12 @@ import avatarImg from '../assets/images/grad_pic.JPG';
 import projectNutriorityImg from '../assets/images/nutriority_showcase_v2_1790691562399.jpg';
 import projectFloodAlertImg from '../assets/images/briane_flood_alert_showcase_1790692098215.jpg';
 
-
 export const profileData: ProfileData = {
   name: 'Nexon Jr. Y. Sabañao',
   fullNameFormal: 'Nexon Jr. Y. Sabañao',
   degree: 'Bachelor of Science in Information Technology',
   executiveHeadline:
-    'BS Information Technology graduate with hands-on experience developing full-stack web applications (React, TypeScript), mobile apps (Flutter, Android Kotlin), embedded IoT systems (ESP32, C++), and operational data management in Excel. Currently a Document Controller at Asia Structural Developer Corp. Adaptable, fast learner, and eager to contribute to software development and technical IT roles.',
+    'Detail-oriented Document Controller at Asia Structural Developer Corporation with a Bachelor of Science in Information Technology and hands-on experience in full-stack web applications (React, TypeScript), mobile apps (Kotlin, Flutter), embedded IoT systems (ESP32, C++), and data management in Excel. Organized, adaptable, and focused on accurate documentation and reliable technical work.',
   email: 'nexonjrsabanao@gmail.com',
   phone: '+639167306105',
   location: 'Trece Martires, Cavite, Philippines 4109',
@@ -31,7 +30,10 @@ export const profileData: ProfileData = {
     graduationDate: 'Graduated August 2026',
     location: 'Cavite, Philippines',
     highlights: [
-      'Hands-on technical capstone development across full-stack web, cross-platform mobile, and IoT hardware',
+      'Built websites with React and TypeScript',
+      'Built Android apps with Kotlin',
+      'Built an IoT flood alert system with ESP32',
+      'Completed on-the-job training at MDRRMO (records and reports)',
     ],
   },
   targetRoles: [
@@ -71,7 +73,6 @@ export const technicalSkills: TechnicalSkill[] = [
     category: 'programming',
     level: 'Intermediate',
     featured: true,
-    highlightText: 'Type-safe frontend logic, interfaces, modular state management, and modern ESNext features',
     tags: ['TypeScript', 'ESNext', 'Clean Code', 'Type Safety'],
   },
   {
@@ -79,7 +80,6 @@ export const technicalSkills: TechnicalSkill[] = [
     category: 'mobile_cloud',
     level: 'Intermediate',
     featured: true,
-    highlightText: 'Component-driven UI, custom hooks, reactive state flow, and accessible web application design',
     tags: ['Hooks', 'Component Architecture', 'State Flow', 'SPA'],
   },
   {
@@ -87,7 +87,6 @@ export const technicalSkills: TechnicalSkill[] = [
     category: 'mobile_cloud',
     level: 'Intermediate',
     featured: true,
-    highlightText: 'Utility-first modern styling, responsive layouts, design tokens, and dark mode themes',
     tags: ['Responsive Layouts', 'Design Tokens', 'Dark Mode'],
   },
 
@@ -97,7 +96,6 @@ export const technicalSkills: TechnicalSkill[] = [
     category: 'programming',
     level: 'Intermediate',
     featured: true,
-    highlightText: 'Automation scripting, backend algorithmic logic, data processing, and API integrations',
     tags: ['Scripting', 'Automation', 'Data Processing', 'APIs'],
   },
   {
@@ -105,7 +103,6 @@ export const technicalSkills: TechnicalSkill[] = [
     category: 'programming',
     level: 'Intermediate',
     featured: true,
-    highlightText: 'Native Android mobile architecture, ViewModels, and responsive layout handlers',
     tags: ['Mobile', 'Android Studio', 'Coroutines'],
   },
   {
@@ -113,7 +110,6 @@ export const technicalSkills: TechnicalSkill[] = [
     category: 'programming',
     level: 'Intermediate',
     featured: true,
-    highlightText: 'Embedded microcontroller logic, Arduino firmware, and memory-efficient algorithms',
     tags: ['Embedded Systems', 'Algorithms', 'Firmware'],
   },
 
@@ -123,7 +119,6 @@ export const technicalSkills: TechnicalSkill[] = [
     category: 'mobile_cloud',
     level: 'Intermediate',
     featured: true,
-    highlightText: 'Cross-platform mobile application development, reactive widgets, state management, and responsive UI',
     tags: ['Flutter', 'Dart', 'Cross-Platform', 'Mobile UI'],
   },
   {
@@ -131,7 +126,6 @@ export const technicalSkills: TechnicalSkill[] = [
     category: 'mobile_cloud',
     level: 'Intermediate',
     featured: true,
-    highlightText: 'Native Android UI layout design, Material standards, and APK publishing',
     tags: ['Android', 'XML Layouts', 'Mobile UI'],
   },
   {
@@ -139,7 +133,6 @@ export const technicalSkills: TechnicalSkill[] = [
     category: 'mobile_cloud',
     level: 'Intermediate',
     featured: true,
-    highlightText: 'Real-time cloud database, authentication, and document synchronization',
     tags: ['Cloud NoSQL', 'Authentication', 'Realtime Sync'],
   },
 
@@ -149,7 +142,6 @@ export const technicalSkills: TechnicalSkill[] = [
     category: 'hardware_iot',
     level: 'Intermediate',
     featured: true,
-    highlightText: 'Sensor data processing, GSM/cellular emergency telemetry, and board wiring',
     tags: ['IoT', 'Microcontrollers', 'GSM Alerts', 'Telemetry'],
   },
 
@@ -159,7 +151,6 @@ export const technicalSkills: TechnicalSkill[] = [
     category: 'office_data',
     level: 'Intermediate',
     featured: true,
-    highlightText: 'Spreadsheet organization, record structuring, operational reporting, and data analysis',
     tags: ['Data Management', 'Record Keeping', 'Reporting'],
   },
   {
@@ -167,7 +158,6 @@ export const technicalSkills: TechnicalSkill[] = [
     category: 'office_data',
     level: 'Intermediate',
     featured: false,
-    highlightText: 'Technical documentation, incident logging, and official report presentations',
     tags: ['Documentation', 'Presentations'],
   },
 ];
@@ -176,7 +166,7 @@ export const accomplishmentMetrics: AccomplishmentMetric[] = [
   {
     id: 'document-control',
     metric: 'Document Control',
-    label: 'Asia Structural Developer Corp',
+    label: 'Asia Structural Developer Corporation',
     context: 'Document Management & Records',
     description:
       'Control project documents, track revisions, and maintain registers and transmittal logs for engineering and construction teams.',
@@ -284,8 +274,8 @@ export const workExperience: ExperienceItem[] = [
   {
     id: 'asdc-document-controller',
     role: 'Document Controller',
-    company: 'Asia Structural Developer Corp.',
-    location: 'Philippines',
+    company: 'Asia Structural Developer Corporation',
+    location: 'General Trias, Cavite',
     employmentType: 'Full-Time',
     startDate: 'November 2026',
     endDate: 'Present',
@@ -359,4 +349,3 @@ export const accessibilityReportData = {
     },
   ],
 };
-  

@@ -1,26 +1,27 @@
 import React from 'react';
 import { profileData } from '../data/portfolioData';
+import { Reveal } from './Reveal';
 
 export const RecruiterHighlights: React.FC = () => {
   return (
     <section
       id="education"
-      className="py-12 md:py-16 border-t border-slate-200/80 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-900/30"
+      className="py-10 md:py-14 border-t border-slate-200/80 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-900/30"
       aria-label="Academic Background"
     >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
+      <Reveal className="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
         {/* Section Header */}
         <div className="space-y-1">
           <div className="text-xs uppercase tracking-widest font-mono text-emerald-600 dark:text-emerald-400 font-semibold">
-            Degree & Qualifications
+            Academic
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-            Academic Background
+            Education
           </h2>
         </div>
 
         {/* Dedicated Education Card */}
-        <div className="p-6 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4 shadow-xs">
+        <div className="p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3 shadow-xs">
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b border-slate-100 dark:border-slate-800 pb-3">
             <div>
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">
@@ -31,32 +32,36 @@ export const RecruiterHighlights: React.FC = () => {
               </div>
             </div>
 
-            <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
-              {profileData.education.graduationDate} · Cavite, Philippines
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900/60 px-2.5 py-1 rounded-full">
+                {profileData.education.graduationDate}
+              </span>
+              <span className="text-xs text-slate-500 dark:text-slate-400">Cavite, Philippines</span>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-slate-600 dark:text-slate-300 pt-1">
-            <div className="space-y-1">
-              <span className="font-semibold text-slate-900 dark:text-slate-100 block">
-                Degree Focus & Coursework:
-              </span>
-              <p className="leading-relaxed">
-                Software Development, Python Scripting, Object-Oriented Programming (C++), and Database Management.
-              </p>
-            </div>
+          <ul className="list-disc list-outside pl-5 space-y-1 text-sm text-slate-600 dark:text-slate-300">
+            {profileData.education.highlights.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
 
-            <div className="space-y-1">
-              <span className="font-semibold text-slate-900 dark:text-slate-100 block">
-                Applied Projects & Practicum:
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            <span className="font-semibold text-slate-700 dark:text-slate-300">Capstone:</span> Nutriority Android app and Barangay flood alert system.
+          </p>
+
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {['React', 'TypeScript', 'Kotlin', 'ESP32', 'Excel'].map((tag) => (
+              <span
+                key={tag}
+                className="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium"
+              >
+                {tag}
               </span>
-              <p className="leading-relaxed">
-                Native Android app development (Nutriority with Kotlin & Firebase), IoT flood alert telemetry, and administrative IT support at MDRRMO. Currently serving as a Document Controller at Asia Structural Developer Corp.
-              </p>
-            </div>
+            ))}
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 };

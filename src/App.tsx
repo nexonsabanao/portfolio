@@ -31,15 +31,15 @@ export default function App() {
 
         {/* Main Content Area */}
         <main id="main-content">
-          <Hero onOpenAtsResume={() => setAtsResumeOpen(true)} />
-
-          <RecruiterHighlights />
+          <Hero />
 
           <SkillsSection />
 
           <ProjectsSection />
 
           <ExperienceSection />
+
+          <RecruiterHighlights />
 
           <ContactSection />
         </main>
