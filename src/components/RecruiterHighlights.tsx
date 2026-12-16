@@ -37,25 +37,9 @@ export const RecruiterHighlights: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-slate-600 dark:text-slate-300 pt-1">
-            <div className="space-y-1">
-              <span className="font-semibold text-slate-900 dark:text-slate-100 block">
-                Coursework:
-              </span>
-              <p className="leading-relaxed">
-                Software Development, Python Scripting, Object-Oriented Programming (C++), and Database Management.
-              </p>
-            </div>
-
-            <div className="space-y-1">
-              <span className="font-semibold text-slate-900 dark:text-slate-100 block">
-                Projects & Practicum:
-              </span>
-              <p className="leading-relaxed">
-                Built an Android app (Nutriority with Kotlin and Firebase), an IoT flood alert system, and IT support work at MDRRMO.
-              </p>
-            </div>
-          </div>
+          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed pt-1">
+            I learned by doing. Every subject came with a project, so I built websites, Android apps, and an IoT flood alert system while I studied. I also completed on-the-job training at MDRRMO, where I handled records and reports.
+          </p>
         </div>
       </Reveal>
     </section>
