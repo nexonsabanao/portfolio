@@ -15,7 +15,7 @@ export const profileData: ProfileData = {
   fullNameFormal: 'Nexon Jr. Y. Sabañao',
   degree: 'Bachelor of Science in Information Technology',
   executiveHeadline:
-    'BS Information Technology graduate with hands-on experience developing full-stack web applications (React, TypeScript), mobile apps (Flutter, Android Kotlin), embedded IoT systems (ESP32, C++), and operational data management in Excel. Currently a Document Controller at Asia Structural Developer Corp. Adaptable, fast learner, and eager to contribute to software development and technical IT roles.',
+    'Detail-oriented Document Controller at Asia Structural Developer Corp. with a Bachelor of Science in Information Technology and hands-on experience in full-stack web applications (React, TypeScript), mobile apps (Kotlin, Flutter), embedded IoT systems (ESP32, C++), and data management in Excel. Organized, adaptable, and focused on accurate documentation and reliable technical work.',
   email: 'nexonjrsabanao@gmail.com',
   phone: '+639167306105',
   location: 'Trece Martires, Cavite, Philippines 4109',
