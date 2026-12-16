@@ -4,6 +4,7 @@ import { projects } from '../data/portfolioData';
 import { ProjectItem } from '../types/portfolio';
 import { filterProjects, getProjectCategories } from '../utils/portfolioLogic';
 import { ProjectModal } from './ProjectModal';
+import { Reveal } from './Reveal';
 
 export const ProjectsSection: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
@@ -20,15 +21,15 @@ export const ProjectsSection: React.FC = () => {
   return (
     <section
       id="projects"
-      className="py-16 md:py-24 border-t border-slate-200/80 dark:border-slate-800/80"
+      className="py-10 md:py-14 border-t border-slate-200/80 dark:border-slate-800/80"
       aria-label="Featured Projects"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
+      <Reveal className="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
         {/* Header & Filter Tabs */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-1">
             <div className="text-xs uppercase tracking-widest font-mono text-emerald-600 dark:text-emerald-400 font-semibold">
-              Portfolio Deliverables & Codebases
+              Selected Work
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
               Featured Projects
@@ -36,7 +37,7 @@ export const ProjectsSection: React.FC = () => {
           </div>
 
           {/* Category Tabs */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-sm">
             {categories.map((cat) => (
               <button
                 key={cat.id}
@@ -54,7 +55,7 @@ export const ProjectsSection: React.FC = () => {
         </div>
 
         {/* Project Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {displayedProjects.map((proj) => (
             <motion.div
               key={proj.id}
@@ -77,28 +78,28 @@ export const ProjectsSection: React.FC = () => {
 
                   {/* Framer Motion Tech Stack Reveal Overlay on Hover */}
                   <div className="absolute inset-0 bg-slate-950/85 backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col justify-center p-5 text-white space-y-2.5">
-                    <div className="text-[11px] uppercase tracking-wider font-semibold text-emerald-400">
-                      Tech Stack & Tools
+                    <div className="text-xs uppercase tracking-wider font-semibold text-emerald-400">
+                      Tools
                     </div>
                     <div className="flex flex-wrap gap-1 text-xs">
                       {proj.tags.slice(0, 6).map((tag) => (
                         <span
                           key={tag}
-                          className="px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-200 border border-emerald-500/30 font-mono text-[10px]"
+                          className="px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-200 border border-emerald-500/30 font-mono text-xs"
                         >
                           {tag}
                         </span>
                       ))}
                     </div>
-                    <div className="pt-2 text-[11px] text-slate-300 font-medium underline underline-offset-4 flex items-center gap-1">
-                      <span>Click to view project details & gallery</span>
+                    <div className="pt-2 text-xs text-slate-300 font-medium underline underline-offset-4 flex items-center gap-1">
+                      <span>Click for details</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Card Content */}
-                <div className="p-5 space-y-2.5">
-                  <div className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 uppercase tracking-wide">
+                <div className="p-4 space-y-2">
+                  <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 uppercase tracking-wide">
                     {getProjectCategories(proj).join(' · ')}
                   </div>
 
@@ -109,15 +110,15 @@ export const ProjectsSection: React.FC = () => {
                     {proj.title}
                   </h3>
 
-                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-3">
+                  <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-3">
                     {proj.summary}
                   </p>
                 </div>
               </div>
 
               {/* Card Footer: Simple Actions */}
-              <div className="p-5 pt-0 space-y-3">
-                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+              <div className="p-4 pt-0 space-y-3">
+                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-sm">
                   <button
                     onClick={() => setSelectedProject(proj)}
                     className="font-semibold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer flex items-center gap-1"
@@ -134,7 +135,7 @@ export const ProjectsSection: React.FC = () => {
                         href={proj.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-medium hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors flex items-center gap-1"
+                        className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-medium hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors flex items-center gap-1"
                         title="View on GitHub"
                       >
                         <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -149,7 +150,7 @@ export const ProjectsSection: React.FC = () => {
                         href={proj.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-2.5 py-1 rounded-md border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-xs"
+                        className="px-2.5 py-1 rounded-md border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-sm"
                       >
                         Live UI
                       </a>
@@ -160,7 +161,7 @@ export const ProjectsSection: React.FC = () => {
             </motion.div>
           ))}
         </div>
-      </div>
+      </Reveal>
 
       {/* Project Modal */}
       <ProjectModal
