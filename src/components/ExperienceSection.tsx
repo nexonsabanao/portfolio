@@ -28,8 +28,13 @@ export const ExperienceSection: React.FC = () => {
             >
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-white flex flex-wrap items-center gap-2">
                     {job.role}
+                    {job.current && (
+                      <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-500/20">
+                        Current
+                      </span>
+                    )}
                   </h3>
                   <div className="text-sm font-medium text-emerald-600 dark:text-emerald-400">
                     {job.company}
@@ -37,7 +42,7 @@ export const ExperienceSection: React.FC = () => {
                 </div>
 
                 <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
-                  {job.startDate} – {job.endDate} · {job.location}
+                  {job.startDate} – {job.current ? 'Present' : job.endDate} · {job.location}
                 </div>
               </div>
 

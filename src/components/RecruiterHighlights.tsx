@@ -42,7 +42,7 @@ export const RecruiterHighlights: React.FC = () => {
                 Degree Focus & Coursework:
               </span>
               <p className="leading-relaxed">
-                Software Development, Python Scripting, Object-Oriented Programming (Java, C++), and Database Management.
+                Software Development, Python Scripting, Object-Oriented Programming (C++), and Database Management.
               </p>
             </div>
 
@@ -51,7 +51,7 @@ export const RecruiterHighlights: React.FC = () => {
                 Applied Projects & Practicum:
               </span>
               <p className="leading-relaxed">
-                ServEm on-demand services marketplace (Flutter mobile app & React TypeScript web platform), native Android app development (Nutriority with Kotlin & Firebase), IoT flood alert telemetry, and administrative IT support at MDRRMO.
+                Native Android app development (Nutriority with Kotlin & Firebase), IoT flood alert telemetry, and administrative IT support at MDRRMO. Currently serving as a Document Controller at Asia Structural Developer Corp.
               </p>
             </div>
           </div>
