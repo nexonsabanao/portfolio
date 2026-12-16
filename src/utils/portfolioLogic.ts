@@ -44,7 +44,6 @@ export function generateAtsPlainTextResume(
   // Header
   sections.push(
     `${profile.fullNameFormal.toUpperCase()}\n` +
-      `${profile.degree.toUpperCase()}\n` +
       `Phone: ${profile.phone} | Email: ${profile.email} | GitHub: ${profile.githubUrl}\n` +
       `Location: ${profile.location}`
   );
@@ -72,25 +71,26 @@ export function generateAtsPlainTextResume(
     .join('\n\n');
   sections.push(`WORK EXPERIENCE\n${experienceText}`);
 
-  // Projects
-  const projectsText = projectsList
-    .map((p) => {
-      const liveOrRepo = p.liveUrl || p.githubUrl || '';
-      const linkStr = liveOrRepo ? ` (${liveOrRepo})` : '';
-      const bullets = p.resumeBulletPoints ?? p.technicalFeatures;
-      const lines = [`• ${p.resumeTitle ?? p.title}${linkStr}`];
-      if (p.resumeTechStack) {
-        lines.push(`  Stack: ${p.resumeTechStack}`);
-      }
-      bullets.forEach((feat) => {
-        lines.push(`  - ${feat}`);
-      });
-      return lines.join('\n');
-    })
-    .join('\n\n');
-  sections.push(`PROJECTS\n${projectsText}`);
-
   // Education
+  sections.push(
+    `PROJECTS\n${projectsList
+      .map((p) => {
+        const liveOrRepo = p.liveUrl || p.githubUrl || '';
+        const linkStr = liveOrRepo ? ` (${liveOrRepo})` : '';
+        const bullets = p.resumeBulletPoints ?? p.technicalFeatures;
+        const lines = [`• ${p.resumeTitle ?? p.title}${linkStr}`];
+        if (p.resumeTechStack) {
+          lines.push(`  Stack: ${p.resumeTechStack}`);
+        }
+        bullets.forEach((feat) => {
+          lines.push(`  - ${feat}`);
+        });
+        return lines.join('\n');
+      })
+      .join('\n\n')}`
+  );
+
+  // Education section
   sections.push(
     `EDUCATION\n` +
       `${profile.education.institution} – ${profile.education.degree} (${profile.education.graduationDate})` +

@@ -116,15 +116,6 @@ export const AtsResumeModal: React.FC<AtsResumeModalProps> = ({ isOpen, onClose 
               color: #020617;
               line-height: 1.15;
             }
-            .degree-title {
-              font-size: 10pt;
-              font-weight: 600;
-              text-transform: uppercase;
-              letter-spacing: 0.02em;
-              color: #334155;
-              text-align: center;
-              margin-bottom: 3px;
-            }
             .contact-line {
               display: flex;
               flex-wrap: wrap;
@@ -309,9 +300,6 @@ export const AtsResumeModal: React.FC<AtsResumeModalProps> = ({ isOpen, onClose 
               <h1 className="text-2xl sm:text-3xl font-bold tracking-tight uppercase text-slate-950">
                 {profileData.fullNameFormal}
               </h1>
-              <div className="degree-title text-xs font-semibold text-slate-700 uppercase mt-0.5">
-                {profileData.degree} · Cavite State University
-              </div>
               <div className="contact-line text-xs text-slate-600 flex flex-wrap justify-center items-center gap-x-2.5 mt-1">
                 <span>{profileData.phone}</span>
                 <span>·</span>
