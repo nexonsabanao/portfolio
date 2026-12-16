@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { technicalSkills } from '../data/portfolioData';
+import { Reveal } from './Reveal';
 
 export const SkillsSection: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string>('all');
@@ -19,23 +20,23 @@ export const SkillsSection: React.FC = () => {
   return (
     <section
       id="skills"
-      className="py-16 md:py-24 border-t border-slate-200/80 dark:border-slate-800/80"
+      className="py-10 md:py-14 border-t border-slate-200/80 dark:border-slate-800/80"
       aria-label="Technical Skills"
     >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
+      <Reveal className="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-1">
             <div className="text-xs uppercase tracking-widest font-mono text-emerald-600 dark:text-emerald-400 font-semibold">
-              Technical Proficiencies
+              What I Use
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Skills & Toolkit
+              Skills
             </h2>
           </div>
 
           {/* Clean text filter buttons */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 text-sm">
             {categories.map((cat) => (
               <button
                 key={cat.id}
@@ -56,13 +57,13 @@ export const SkillsSection: React.FC = () => {
         <div className="p-5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
-              Primary Language Specialization
+              Main Language
             </div>
             <div className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-              Python Development & Scripting
+              Python
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 max-w-2xl">
-              High proficiency in Python for algorithmic problem solving, automated workflow scripts, backend data management, and API integrations.
+            <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-2xl">
+              Scripting, automation, data work, and API integrations.
             </p>
           </div>
           <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900/60 px-3 py-1 rounded-full shrink-0">
@@ -71,14 +72,14 @@ export const SkillsSection: React.FC = () => {
         </div>
 
         {/* Clean Skills List */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {filteredSkills.map((skill) => (
             <div
               key={skill.name}
-              className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/40 transition-colors flex flex-col justify-between space-y-2"
+              className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/40 hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between space-y-2"
             >
               <div className="flex items-baseline justify-between gap-2">
-                <span className="text-sm font-bold text-slate-900 dark:text-white">
+                <span className="text-base font-bold text-slate-900 dark:text-white">
                   {skill.name}
                 </span>
                 <span className="text-xs font-mono text-emerald-700 dark:text-emerald-400 font-semibold">
@@ -87,12 +88,12 @@ export const SkillsSection: React.FC = () => {
               </div>
 
               {skill.highlightText && (
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                   {skill.highlightText}
                 </p>
               )}
 
-              <div className="text-[11px] text-slate-400 dark:text-slate-500 flex flex-wrap gap-x-2">
+              <div className="text-xs text-slate-500 dark:text-slate-400 flex flex-wrap gap-x-2">
                 {skill.tags.map((tag, i) => (
                   <span key={tag}>
                     {i > 0 && <span className="mr-2">·</span>}
@@ -103,7 +104,7 @@ export const SkillsSection: React.FC = () => {
             </div>
           ))}
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 };
