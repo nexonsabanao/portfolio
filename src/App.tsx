@@ -9,11 +9,9 @@ import { ExperienceSection } from './components/ExperienceSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { AtsResumeModal } from './components/AtsResumeModal';
-import { AccessibilityReportModal } from './components/AccessibilityReportModal';
 
 export default function App() {
   const [atsResumeOpen, setAtsResumeOpen] = useState(false);
-  const [a11yReportOpen, setA11yReportOpen] = useState(false);
 
   return (
     <ThemeProvider>
@@ -47,7 +45,6 @@ export default function App() {
         {/* Footer */}
         <Footer
           onOpenAtsResume={() => setAtsResumeOpen(true)}
-          onOpenA11yReport={() => setA11yReportOpen(true)}
         />
 
         {/* Modals & Overlays */}
@@ -56,10 +53,6 @@ export default function App() {
           onClose={() => setAtsResumeOpen(false)}
         />
 
-        <AccessibilityReportModal
-          isOpen={a11yReportOpen}
-          onClose={() => setA11yReportOpen(false)}
-        />
       </div>
     </ThemeProvider>
   );
