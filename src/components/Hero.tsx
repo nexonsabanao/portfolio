@@ -9,7 +9,7 @@ export const Hero: React.FC = () => {
       aria-label="Introduction"
     >
       {/* Soft background shapes */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden z-0 print:hidden">
         <div className="absolute -top-24 -right-16 h-72 w-72 rounded-full bg-emerald-400/20 dark:bg-emerald-500/10 blur-3xl animate-float-slow" />
         <div className="absolute top-40 -left-24 h-64 w-64 rounded-full bg-teal-400/15 dark:bg-teal-500/10 blur-3xl animate-float-slow [animation-delay:-4s]" />
       </div>
