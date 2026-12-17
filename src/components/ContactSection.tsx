@@ -34,7 +34,7 @@ export const ContactSection: React.FC = () => {
     setErrorMessage('');
 
     try {
-      const formspreeEndpoint = 'https://formspree.io/f/mwpkdvrq';
+      const formspreeEndpoint = 'https://formspree.io/f/myejplqr';
 
       const response = await fetch(formspreeEndpoint, {
         method: 'POST',
