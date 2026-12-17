@@ -8,6 +8,7 @@ export const ContactSection: React.FC = () => {
     email: '',
     subject: 'Job Opportunity / Technical Inquiry',
     message: '',
+    _gotcha: '',
   });
 
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -24,6 +25,19 @@ export const ContactSection: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (formData._gotcha) {
+      // Honeypot filled by a bot; pretend success and stop.
+      setStatus('success');
+      setFormData({
+        name: '',
+        email: '',
+        subject: 'Job Opportunity / Technical Inquiry',
+        message: '',
+        _gotcha: '',
+      });
+      return;
+    }
+
     if (!formData.name || !formData.email || !formData.message) {
       setStatus('error');
       setErrorMessage('Please fill in your name, email, and message.');
@@ -49,6 +63,7 @@ export const ContactSection: React.FC = () => {
           message: formData.message,
           _replyto: formData.email,
           _to: profileData.email,
+          _gotcha: formData._gotcha,
         }),
       });
 
@@ -59,6 +74,7 @@ export const ContactSection: React.FC = () => {
           email: '',
           subject: 'Job Opportunity / Technical Inquiry',
           message: '',
+          _gotcha: '',
         });
       } else {
         setStatus('error');
@@ -255,6 +271,18 @@ export const ContactSection: React.FC = () => {
                     className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500"
                   />
                 </div>
+
+                {/* Honeypot field: hidden from humans, bots fill it in */}
+                <input
+                  type="text"
+                  name="_gotcha"
+                  value={formData._gotcha}
+                  onChange={handleChange}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
 
                 {status === 'error' && (
                   <div className="p-2.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300">
